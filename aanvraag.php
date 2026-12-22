@@ -92,7 +92,7 @@ function submitForm(array $data,string $dir, ?callable $mail=null): void {
         do {
             $ref='PZ-'.strtoupper(bin2hex(random_bytes(5)));
             $file=$dir.'/'.$ref.'.json';
-        } while (file_exists($file));
+        } while (file_exists(dataPath($file)));
         $record=['ref'=>$ref,'created'=>$now,'fields'=>$f,'status'=>'Nieuw','note'=>'',
             'deliveries'=>[$to=>['state'=>'waiting','at'=>$now,'email'=>'']]];
         writeData($file,$record);

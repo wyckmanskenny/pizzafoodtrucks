@@ -124,7 +124,7 @@ try {
         });
         redirectAdmin('Ontvanger bijgewerkt voor '.$trucks[$tid].'. Eerdere aanvragen kan je apart versturen.','?tab=trucks');
     }
-    if (in_array($action,['deliver','status'],true) && preg_match('/^PZ-[A-F0-9]{10}$/D',$ref) && is_file($dir.'/'.$ref.'.json')) {
+    if (in_array($action,['deliver','status'],true) && preg_match('/^PZ-[A-F0-9]{10}$/D',$ref) && is_file(dataPath($dir.'/'.$ref.'.json'))) {
         $q='?ref='.$ref;
         if ($action==='deliver') {
             $sent=deliverLead($dir,$ref,$tid);
@@ -144,7 +144,7 @@ try {
     }
     if ($isPost) {http_response_code(400);exit('Ongeldige actie.');}
     $leads=[];
-    foreach (glob($dir.'/PZ-*.json')?:[] as $file) {
+    foreach (glob(dataPath($dir.'/PZ-*.json'))?:[] as $file) {
         $record=readData($file);
         if (!empty($record['ref'])) $leads[]=$record;
     }

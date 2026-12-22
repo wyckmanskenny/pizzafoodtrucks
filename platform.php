@@ -7,12 +7,45 @@ umask(0077);
 const CENTRAL = 'hallo@pizzafoodtrucks.be';
 
 function privateArea(): string {
-    $dir = dirname(__DIR__).'/.pizzafoodtrucks';
-    if (!is_dir($dir) && !@mkdir($dir,0700) && !is_dir($dir)) throw new RuntimeException('Opslag niet beschikbaar');
-    if (is_link($dir) || !is_writable($dir)) throw new RuntimeException('Geen private opslag');
-    $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) ?: __DIR__;
-    if (strpos(realpath($dir).'/',rtrim($root,'/').'/')===0) throw new RuntimeException('Geen private opslag');
-    return $dir;
+    static $path=null;
+    if ($path!==null) return $path;
+    $root=realpath(($_SERVER['DOCUMENT_ROOT']??'') ?: __DIR__) ?: __DIR__;
+    $fallback=__DIR__.'/.pz-data';
+    $candidates=[dirname(__DIR__).'/.pizzafoodtrucks',dirname($root).'/pizza-beheer'];
+    $home=getenv('HOME');
+    if ($home && str_starts_with($home,'/home/')) $candidates[]=rtrim($home,'/').'/.pizzafoodtrucks';
+    // Gebruik een bestaande datamap altijd opnieuw, ook na een release.
+    foreach (array_unique(array_merge($candidates,[$fallback])) as $dir) {
+        if (@is_file($dir.'/.store')) {
+            if (is_link($dir) || !is_writable($dir)) throw new RuntimeException('Opslag niet beschikbaar');
+            if ($dir===$fallback) protectData($dir);
+            return $path=$dir;
+        }
+    }
+    foreach (array_unique($candidates) as $dir) {
+        if (!@is_dir($dir) && !@mkdir($dir,0700) && !@is_dir($dir)) continue;
+        if (@is_link($dir) || !@is_writable($dir) || !@realpath($dir)) continue;
+        if (str_starts_with(realpath($dir).'/',rtrim($root,'/').'/')) continue;
+        if (@file_put_contents($dir.'/.store','1',LOCK_EX)===1) return $path=$dir;
+    }
+    // Beperkte hostingpakketten laten alleen schrijven binnen de site toe.
+    if (!is_dir($fallback) && !@mkdir($fallback,0700) && !is_dir($fallback)) throw new RuntimeException('Opslag niet beschikbaar');
+    if (is_link($fallback)) throw new RuntimeException('Opslag niet beschikbaar');
+    protectData($fallback);
+    if (@file_put_contents($fallback.'/.store','1',LOCK_EX)!==1) throw new RuntimeException('Opslag niet beschikbaar');
+    return $path=$fallback;
+}
+function protectData(string $dir): void {
+    $guard="Require all denied\n";
+    $file=$dir.'/.htaccess';
+    if (@file_get_contents($file)!==$guard && @file_put_contents($file,$guard,LOCK_EX)!==strlen($guard)) throw new RuntimeException('Opslag niet afgeschermd');
+}
+function dataPath(string $file): string {
+    if (str_starts_with($file,__DIR__.'/.pz-data/') && !str_ends_with($file,'.php')) return $file.'.php';
+    return $file;
+}
+function dataPrefix(string $file): string {
+    return str_starts_with($file,__DIR__.'/.pz-data/') ? "<?php http_response_code(404); exit; ?>\n" : '';
 }
 function withLock(string $dir, callable $work) {
     $fp = fopen($dir.'/data.lock','c+');
@@ -20,12 +53,14 @@ function withLock(string $dir, callable $work) {
     try {return $work();} finally {flock($fp,LOCK_UN);fclose($fp);}
 }
 function readData(string $path): array {
+    $path=dataPath($path);
     if (!is_file($path)) return [];
-    return json_decode(file_get_contents($path),true,512,JSON_THROW_ON_ERROR);
+    return json_decode(substr(file_get_contents($path),strlen(dataPrefix($path))),true,512,JSON_THROW_ON_ERROR);
 }
 function writeData(string $path,array $value): void {
-    $tmp = $path.'.'.bin2hex(random_bytes(6)).'.tmp';
-    $json = json_encode($value,JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+    $path=dataPath($path);
+    $tmp = $path.'.'.bin2hex(random_bytes(6)).'.tmp.php';
+    $json = dataPrefix($path).json_encode($value,JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
     if (file_put_contents($tmp,$json)!==strlen($json) || !rename($tmp,$path)) {
         @unlink($tmp);
         throw new RuntimeException('Bewaren mislukt');

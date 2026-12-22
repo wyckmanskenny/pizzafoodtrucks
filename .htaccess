@@ -9,3 +9,6 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
 </IfModule>
+<FilesMatch "\.(?:lock|json|json\.php|tmp\.php)$">
+ Require all denied
+</FilesMatch>
