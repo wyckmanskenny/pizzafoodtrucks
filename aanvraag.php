@@ -75,6 +75,10 @@ function cleanFields(array $data): array {
 
 function submitForm(array $data,string $dir, ?callable $mail=null): void {
     $f=cleanFields($data);
+    if ($f['type']==='specific' && strlen($f['truckId'])===4) {
+        $replacement=profileLinks(profilesAt($dir))[$f['truckId']]??null;
+        if ($replacement) $f['truckId']=$replacement['id'];
+    }
     if ($f['type']==='specific' && !isset(truckNames()[$f['truckId']])) failRequest(422,'Kies een foodtruck uit het overzicht.');
     if ($f['type']==='specific' && strlen($f['truckId'])===8) {
         $profile=profileAt($dir,$f['truckId']);

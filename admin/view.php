@@ -73,6 +73,9 @@ $isList = !$addressesTab && $want === '';
 <?php if (!empty($flash)): ?><p class="feedback" role="status"><?= h($flash) ?></p><?php endif ?>
 <?php if ($isList): ?>
 <h1>Aanvragen</h1>
+<?php $pendingCount=count(array_filter($profiles??[],static fn($p)=>$p['status']==='pending')); if($pendingCount): ?>
+<p class="hint"><a class="text-btn" href="/admin/?tab=profielen&amp;status=pending"><?=h($pendingCount)?> <?= $pendingCount===1?'profiel wacht':'profielen wachten' ?> op je goedkeuring</a></p>
+<?php endif ?>
 <div class="cijfers">
 <a href="/admin/"><span>Alle aanvragen</span><strong><?= h((string)count($leads)) ?></strong></a>
 <?php foreach ($totals as $state=>$number): ?>
@@ -122,7 +125,7 @@ foreach ($record['deliveries'] ?? [] as $delivery) if (($delivery['state'] ?? ''
 <?php $formFields('address'); ?>
 <input type="hidden" name="truckId" value="<?= h((string)$tid) ?>">
 <div><h2><?= h($title) ?></h2><a class="text-btn" href="/admin/?truck=<?= h(rawurlencode((string)$tid)) ?>">Specifieke aanvragen (<?= h((string)$byTruck[$tid]) ?>)</a><small>Voor verzending aangenomen, inclusief algemene aanvragen (<?= h((string)$nSent[$tid]) ?>)</small></div>
-<?php if(isset($profiles[$tid])): ?><div><strong>Ingesteld door uitbater</strong><small><?=h($addresses[$tid]??'Niet actief')?></small></div><a class="text-btn" href="/admin/?tab=profielen&amp;id=<?=h($tid)?>">Beheer profiel</a><?php else: ?>
+<?php if(isset($profiles[$tid]) || isset($linked[$tid])): ?><div><strong>Ingesteld door uitbater</strong><small><?=h($addresses[$tid]??'Niet actief')?></small></div><a class="text-btn" href="/admin/?tab=profielen&amp;id=<?=h($linked[$tid]['id']??$tid)?>">Beheer profiel</a><?php else: ?>
 <label>Ontvanger voor <?= h($title) ?><input type="email" name="email" autocomplete="off" placeholder="Nog geen ontvanger" maxlength="254" value="<?= h($addresses[$tid] ?? '') ?>"></label>
 <button class="btn primary" aria-label="Bewaar adres voor <?= h($title) ?>">Bewaar</button><?php endif ?>
 </form>

@@ -2,7 +2,7 @@
 (() => {
   const request = new URLSearchParams(location.search);
   const id = request.getAll('id').length === 1 ? request.get('id') : null;
-  const truck = id && /^\d+$/.test(id) ? trucks.find(item => String(item.id) === id) : null;
+  const truck = id && /^\d+$/.test(id) ? trucks.find(item => String(item.id) === id || item.previousId === id) : null;
   const form = $('#quote-form');
   const help = $('#support');
 
@@ -278,7 +278,7 @@
     try {
       if (typeof sendEnquiry !== 'function') throw new Error('Versturen lukt momenteel niet. Probeer het later opnieuw.');
       const result = await sendEnquiry({
-        type: 'specific', truckId: id, date: date.value, start: val('from'), end: val('to'),
+        type: 'specific', truckId: String(truck.id), date: date.value, start: val('from'), end: val('to'),
         guests: val('guests'), street: val('street'), number: val('number'),
         postcode: val('postal'), city: val('city'), message: val('notes'),
         name: val('name'), email: val('email'), phone: val('phone')

@@ -96,6 +96,13 @@ $controls = static function(string $mode,string $button) use ($selected,$csrf,$p
 <input type="hidden" name="truckId" value="<?= h($selected) ?>">
 <input type="hidden" name="mode" value="<?= h($mode) ?>">
 <input type="hidden" name="version" value="<?= h(hash('sha256',json_encode($p))) ?>">
+<?php if($mode==='approve'): ?>
+<label>Vervangt deze uitbater een bestaande vermelding?
+<select name="replaces"><option value="">Nee, dit is een nieuwe foodtruck</option>
+<?php foreach(originals() as $seed): ?><option value="<?=h($seed['id'])?>" <?= ($p['replaces']??'')===$seed['id']?'selected':'' ?>><?=h($seed['shortName'])?></option><?php endforeach ?>
+</select></label>
+<p class="hint">Koppel alleen na controle van de eigenaar. De oude profielpagina verwijst daarna naar dit profiel en nieuwe aanvragen gaan naar het bevestigde offerteadres.</p>
+<?php endif ?>
 <button class="btn primary"><?= h($button) ?></button>
 </form>
 <?php };

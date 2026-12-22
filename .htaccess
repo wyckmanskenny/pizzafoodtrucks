@@ -1,6 +1,8 @@
 DirectoryIndex index.html index.php
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^foodtruck/([a-z0-9-]+)/(?:index\.html)?$ vermelding.php?slug=$1 [L]
 RewriteRule (^|/)\.(?!well-known/) - [F,L]
 RewriteRule ^(?:platform|admin/view)\.php$ - [F,L]
 </IfModule>

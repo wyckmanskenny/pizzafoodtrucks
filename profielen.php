@@ -57,10 +57,26 @@ function ownerProfile(string $dir,string $email): array {
 }
 function liveAddresses(string $dir): array {
     $a=readData($dir.'/addresses.json');
-    foreach(profilesAt($dir) as $p) if(activeProfile($p)) $a[$p['id']]=$p['verifiedReceiver'];
+    foreach(profilesAt($dir) as $p) {
+        if (!empty($p['replaces'])) unset($a[$p['replaces']]);
+        if (activeProfile($p)) {
+            $a[$p['id']]=$p['verifiedReceiver'];
+            if (!empty($p['replaces'])) $a[$p['replaces']]=$p['verifiedReceiver'];
+        }
+    }
     return $a;
 }
 function unavailableDay(array $p,string $date): bool {
     return in_array($date,$p['closedDates']??[],true) ||
         in_array(date('N',strtotime($date)),$p['closedDays']??[],true);
+}
+
+function originals(): array {
+    $source=file_get_contents(__DIR__.'/aanbod.js');
+    return json_decode(rtrim(substr($source,strlen('const trucks = ')),";\n\r "),true,512,JSON_THROW_ON_ERROR);
+}
+function profileLinks(array $profiles): array {
+    $linked=[];
+    foreach($profiles as $p) if(!empty($p['replaces'])) $linked[$p['replaces']]=$p;
+    return $linked;
 }

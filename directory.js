@@ -2,6 +2,7 @@
 (() => {
   const key = 'pizzafoodtrucks-favorieten';
   const byID = new Map(trucks.map(t => [t.id,t]));
+  for (const t of trucks) if (t.previousId) byID.set(t.previousId,t);
   const list = $('#truck-list'), found = $('#found'), more = $('#see-all');
   const title = $('#trucks-title');
   const esc = escapeHTML;
@@ -11,7 +12,7 @@
   let saved = new Set();
   try {
     const ids = JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(ids)) saved = new Set(ids.filter(id => byID.has(id)));
+    if (Array.isArray(ids)) saved = new Set(ids.filter(id => byID.has(id)).map(id=>byID.get(id).id));
   } catch {}
   const eventNames = {'Communie':'Communie of lentefeest','Privé Feest':'Privéfeest','Publiek feest':'Festival of publiek feest'};
   const favLabel = t => saved.has(t.id) ? 'Verwijder '+t.shortName+' uit favorieten' : 'Bewaar '+t.shortName+' als favoriet';
@@ -86,7 +87,7 @@
       updateFavs();
       if (modal.open && modal.classList.contains('saved-modal')) displaySaved();
     } else if ('favorites' in d) displaySaved();
-    else if ('truck' in d) {
+    else if ('truck' in d && byID.has(d.truck)) {
       e.preventDefault();
       history.pushState({profile:d.truck},'',location.pathname+location.search+'#foodtruck-'+d.truck);
       if (byID.has(d.truck)) profile(byID.get(d.truck));

@@ -126,6 +126,13 @@ try {
             $p=profileAt($dir,$tid);
             if (!$p || !hash_equals(hash('sha256',json_encode($p)),post('version'))) return 'Het profiel werd intussen gewijzigd. Kijk de laatste versie na.';
             if ($mode==='approve' && $p['status']==='pending' && $p['receiver']===$p['verifiedReceiver'] && validAddress($p['receiver']) && $p['image'] && $p['name']) {
+                $replaces=post('replaces');
+                if ($replaces!=='') {
+                    if (!in_array($replaces,array_column(originals(),'id'),true)) return 'Kies een bestaande vermelding.';
+                    $taken=profileLinks(profilesAt($dir))[$replaces]??null;
+                    if ($taken && $taken['id']!==$tid) return 'Dit profiel is al gekoppeld aan een ander account.';
+                }
+                $p['replaces']=$replaces;
                 $p['approved']=true; $p['status']='live'; $msg='Het profiel staat online.';
             } elseif ($mode==='pause' && $p['status']==='live') {
                 $p['approved']=false; $p['status']='paused'; $msg='Het profiel is verborgen. Nieuwe publicatie vereist goedkeuring.';
@@ -170,6 +177,7 @@ try {
         redirectAdmin('Je wijzigingen zijn bewaard.',$q);
     }
     if ($isPost) {http_response_code(400);exit('Ongeldige actie.');}
+    $linked=profileLinks($profiles);
     $leads=[];
     foreach (glob(dataPath($dir.'/PZ-*.json'))?:[] as $file) {
         $record=readData($file);
@@ -177,7 +185,14 @@ try {
     }
     usort($leads,static fn($a,$b)=>$b['created']<=>$a['created']);
     $addresses=liveAddresses($dir);
-    foreach($profiles as $id=>$p) if(!empty($p['approved']) || !empty($p['name'])) $trucks[$id]=$p['name'];
+    foreach($linked as $old=>$managed) unset($trucks[$old]);
+    foreach($leads as &$record) {
+        $old=$record['fields']['truckId']??'';
+        if (isset($linked[$old])) $trucks[$old]=$linked[$old]['name'].' (vroegere vermelding)';
+        if (isset($profiles[$old])) $trucks[$old]=$profiles[$old]['name'];
+    }
+    unset($record);
+    foreach($profiles as $id=>$p) if(activeProfile($p)) $trucks[$id]=$p['name'];
     require __DIR__.'/view.php';
 } catch (Throwable $exception) {
     http_response_code(503);

@@ -28,3 +28,5 @@
 @media(max-width:360px){
  .profielbeheer .beheerbalk nav a{padding-inline:6px}
 }
+
+.beslissen label{display:grid;gap:8px;font-weight:650}.beslissen select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;font-size:1rem}
