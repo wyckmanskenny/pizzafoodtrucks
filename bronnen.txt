@@ -1,0 +1,22 @@
+Pizzafoodtrucks.be
+
+Foto’s per pizzabakker
+Attorno Pizza (assets/ft-9017.webp en assets/gallery/9017-1.webp t.e.m. 9017-3.webp)
+Cono Belgium (assets/ft-8750.webp en assets/gallery/8750-1.webp t.e.m. 8750-3.webp)
+Pizza Florentino (assets/ft-9305.webp en assets/gallery/9305-1.webp t.e.m. 9305-3.webp)
+Louis’ Pizza (assets/ft-8838.webp en assets/gallery/8838-1.webp t.e.m. 8838-3.webp)
+Amici Del Forno (assets/ft-7557.webp en assets/gallery/7557-1.webp t.e.m. 7557-3.webp)
+Mr. Pasta & Pizza (assets/ft-9789.webp en assets/gallery/9789-1.webp t.e.m. 9789-3.webp)
+Pizzalicious (assets/ft-8662.webp en assets/gallery/8662-1.webp t.e.m. 8662-3.webp)
+Ardore (assets/ft-9170.webp en assets/gallery/9170-1.webp t.e.m. 9170-3.webp)
+Retro-Rent (assets/ft-9775.webp en assets/gallery/9775-1.webp t.e.m. 9775-3.webp)
+Buon Appetito (assets/ft-7385.webp en assets/gallery/7385-1.webp t.e.m. 7385-3.webp)
+De pizzaman (assets/ft-9696.webp en assets/gallery/9696-1.webp t.e.m. 9696-3.webp)
+Concepts-catering (assets/ft-9357.webp en assets/gallery/9357-1.webp t.e.m. 9357-3.webp)
+
+De kleinere foto’s met de toevoeging -small zijn afgeleid van de bijbehorende galerijfoto’s.
+
+Foto op de startpagina van Ardore. Foto bij de uitleg van Pizza Florentino.
+
+Lettertype DM Sans, licentie in assets/OFL.txt.
+Postcodes en gemeenten in België en Nederland via GeoNames, https://www.geonames.org/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Selectie met Nederlandstalige plaats- en provincienamen. Voor Nederland worden de eerste vier cijfers van de postcode gebruikt.

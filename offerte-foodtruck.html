@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="assets/pizza.svg">
+  <title>Offerte aanvragen bij een foodtruck | Pizzafoodtrucks.be</title>
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="stylesheet" href="pizza.css">
+  <link rel="stylesheet" href="specifiek.css">
+  <script defer src="aanbod.js"></script>
+  <script defer src="gemeenten.js"></script>
+  <script defer src="gedeeld.js"></script>
+  <script defer src="verzend.js"></script>
+  <script defer src="specifiek.js"></script>
+</head>
+<body class="quote-page specific">
+<a href="#quote-form" class="skip">Naar het aanvraagformulier</a>
+<header class="site-head">
+ <div class="wrap bar">
+  <a class="wordmark" href="./" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
+  <div class="head-actions">
+   <button id="support" type="button" aria-label="Hulp bij je aanvraag"><i data-icon="help"></i> Hulp</button>
+   <a class="exit" id="profile" href="./#trucks"><span class="back-prefix">Terug naar </span>profiel</a>
+  </div>
+ </div>
+</header>
+<main class="quote-layout">
+ <aside class="quote-scene">
+  <picture>
+   <source id="mobile-image" media="(max-width:820px)">
+   <img id="truck-image" fetchpriority="high" alt="">
+  </picture>
+  <div class="scene-copy">
+   <h1 id="truck-name"></h1>
+   <p>Je aanvraag is gratis en vrijblijvend.</p>
+  </div>
+  <span class="credits">Foto van <span class="recipient"></span></span>
+ </aside>
+ <div class="quote-pane">
+  <noscript>Schakel JavaScript in om je offerte aan te vragen.</noscript>
+  <form id="quote-form" method="post" autocomplete="off" novalidate hidden>
+   <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+   <nav id="progress" aria-label="Stappen van je aanvraag">
+    <button type="button" data-go="0" aria-current="step">Je feest</button>
+    <button type="button" data-go="1" disabled>Contact</button>
+    <button type="button" data-go="2" disabled>Overzicht</button>
+   </nav>
+   <section class="stage">
+    <h2 tabindex="-1">Vertel meer over je feest</h2>
+    <div class="two-fields basics">
+     <div class="control">
+      <label for="q-date"><span class="long-label">Datum van je feest</span><span class="short-label">Feestdatum</span></label>
+      <div class="picker">
+       <input id="q-date" type="date" required>
+       <span aria-hidden="true" data-empty="dd-mm-jjjj">dd-mm-jjjj</span><i data-icon="calendar"></i>
+      </div>
+     </div>
+     <div class="control">
+      <label for="guests"><span class="long-label">Hoeveel gasten verwacht je?</span><span class="short-label">Aantal gasten</span></label>
+      <div class="with-icon"><i data-icon="people"></i><input id="guests" name="persons" type="number" step="1" inputmode="numeric" min="1" placeholder="Bv. 80" required></div>
+     </div>
+    </div>
+    <div class="two-fields times">
+     <div class="control">
+      <label for="from">Startuur</label>
+      <div class="picker">
+       <input type="time" id="from" required>
+       <span aria-hidden="true" data-empty="13:00">13:00</span><i data-icon="clock"></i>
+      </div>
+     </div>
+     <div class="control">
+      <label for="to">Einduur</label>
+      <div class="picker">
+       <input type="time" id="to" required>
+       <span aria-hidden="true" data-empty="21:00">21:00</span><i data-icon="clock"></i>
+      </div>
+     </div>
+    </div>
+    <p id="overnight" role="status" hidden>Het einduur valt op de volgende dag.</p>
+    <fieldset id="address">
+     <legend>Waar vindt je feest plaats?</legend>
+     <div class="two-fields street-line">
+      <div class="control"><label for="street" class="sr">Straat</label><div class="with-icon"><i data-icon="pin"></i><input id="street" name="straat" autocomplete="off" placeholder="Straat" required></div></div>
+      <div class="control"><label for="number" class="sr">Huisnummer</label><input id="number" name="nummer" placeholder="Huisnummer" required></div>
+     </div>
+     <div class="two-fields town-line">
+      <div class="control"><label for="postal" class="sr">Postcode</label><input id="postal" name="postcode" placeholder="Postcode" maxlength="7" autocapitalize="characters" autocomplete="off" required></div>
+      <div class="control"><label for="city" class="sr">Gemeente</label><input id="city" name="gemeente" autocomplete="off" placeholder="Gemeente" required></div>
+     </div>
+     <div id="town-list" class="popover places" role="listbox" aria-label="Postcodes en gemeenten" hidden></div>
+    </fieldset>
+    <div class="control">
+     <label for="notes">Je bericht aan <span class="recipient"></span></label>
+     <textarea id="notes" name="message" rows="3" required placeholder="Bv. We vieren onze trouw in de tuin. Kunnen we ook vegetarische pizza’s bestellen?"></textarea>
+    </div>
+   </section>
+   <section class="stage" hidden>
+    <h2 tabindex="-1">Hoe kan <span class="recipient"></span> je bereiken?</h2>
+    <p>We bezorgen je aanvraag en contactgegevens aan <span class="recipient"></span> zodat de uitbater je kan antwoorden.</p>
+    <div class="control"><label for="name">Naam</label><input id="name" name="naam" required placeholder="Voor- en achternaam" autocomplete="name"></div>
+    <div class="control"><label for="email">E-mailadres</label><input id="email" name="email" type="email" required placeholder="naam@voorbeeld.be" autocomplete="email"></div>
+    <div class="control"><label for="phone">Telefoonnummer</label><input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="Bv. 0470 12 34 56" autocomplete="tel"></div>
+   </section>
+   <section class="stage" hidden>
+    <h2 tabindex="-1">Klopt je aanvraag?</h2>
+    <p>Je aanvraag is bestemd voor <strong class="full-name"></strong>.</p>
+    <div id="summary"></div>
+    <p class="privacy-note">We gebruiken je gegevens om je aanvraag te behandelen. <a class="text-btn" href="privacy.html" target="_blank" rel="noopener">Lees hoe we dat doen</a>.</p>
+   </section>
+   <section class="stage thanks" hidden>
+    <div class="done"><i data-icon="check"></i></div>
+    <h2 tabindex="-1">We hebben je aanvraag ontvangen</h2>
+    <p>Je aanvraag is bestemd voor <span class="recipient"></span>. De uitbater kan je rechtstreeks contacteren.
+    </p>
+    <p>Je referentie is <strong id="reference"></strong>.</p>
+    <div class="modal-actions"><a class="btn primary" href="./">Terug naar home</a></div>
+   </section>
+   <div id="problem" role="alert" hidden></div>
+   <p id="send-error" tabindex="-1" role="alert" hidden></p>
+   <div class="q-actions">
+    <button id="back" class="text-btn" type="button" hidden>Vorige stap</button>
+    <button id="forward" class="btn primary" type="submit">Verder naar contact</button>
+   </div>
+
+  </form>
+ </div>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>

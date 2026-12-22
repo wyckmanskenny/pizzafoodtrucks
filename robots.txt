@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /aanvraag.php
+Sitemap: https://www.pizzafoodtrucks.be/sitemap.xml

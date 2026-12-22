@@ -1,0 +1,86 @@
+.beheer{background:var(--soft);min-height:100vh;--edge:clamp(1rem,5vw,7.5rem);--cap:1260px}
+.beheer header{background:white;border-bottom:1px solid var(--line)}
+.beheerbalk,.beheerbalk nav,.cijfers,.filters,.aanvraag,.adres,.detail,.opvolging,.zending{display:grid;align-items:center;gap:18px}
+.beheerbalk{grid-template-columns:1fr auto auto;gap:clamp(20px,4vw,70px);min-height:80px}
+.beheerbalk nav{grid-auto-flow:column;gap:4px}
+.beheerbalk nav a{padding:10px 18px;font-weight:710;border-radius:28px}
+.beheerbalk nav a[aria-current],.beheerbalk nav a:hover{color:var(--deep);background:var(--sea)}
+.beheer main{padding-block:clamp(28px,4vw,56px) 90px}
+.beheer h1{font-size:clamp(2rem,4vw,3.55rem);margin-bottom:20px;overflow-wrap:anywhere}
+.beheer main>a+h1{margin-top:20px}
+.beheer h2{font-size:clamp(1.38rem,2vw,1.72rem);margin-bottom:20px;letter-spacing:-.035em}
+.beheer .hint,.beheer small,.beheer dt{color:var(--muted)}
+.beheer .hint{margin:14px 0;max-width:90ch}
+.beheer small{display:block;font-size:.88rem;margin-top:3px}
+.beheer .feedback,.cijfers a,.beheer .paneel{background:white;padding:clamp(18px,2.4vw,34px);border:1px solid var(--line);border-radius:var(--radius);overflow-wrap:anywhere}
+.beheer .feedback{border-left:5px solid var(--brand);margin-bottom:26px;font-weight:650}
+.cijfers{grid-template-columns:repeat(4,1fr);margin:26px 0 22px}
+.cijfers a{padding:clamp(16px,1.9vw,28px);font-weight:620;letter-spacing:-.02em}
+.cijfers a:hover,.aanvraag:hover{background:#fffaf6;color:var(--deep)}
+.cijfers strong{display:block;font-size:clamp(2rem,3vw,2.8rem);line-height:1.15;letter-spacing:-.04em;margin-top:6px}
+.cijfers a:nth-child(2) strong,.beheer .failed{color:#ae301b}
+.cijfers a:nth-child(4) strong,.beheer .gelukt{color:#25614a}
+.beheer .paneel{margin-top:24px}
+.filters{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto auto;align-items:end;gap:12px}
+.filters .text-btn{line-height:48px}
+.beheer label{font-size:.94rem;font-weight:720;display:block;min-width:0}
+.beheer :is(input:not([type=hidden]),textarea,select){display:block;font-size:1rem;font-weight:460;border:1px solid #cbbeb4;border-radius:12px;padding:10px 12px;width:100%;margin-top:7px;min-height:48px;background:white}
+.beheer textarea{resize:vertical}
+.beheer .btn{min-height:48px;padding-inline:20px;white-space:normal}
+.aanvraag,.adres,.zending{grid-template-columns:1.25fr 1.15fr 1fr .85fr 1fr auto;gap:15px;border-top:1px solid var(--line);padding-block:19px;letter-spacing:-.015em}
+.aanvraag{font-size:.96rem}
+.aanvraag small{margin-block:0 2px}
+.aanvraag .status{display:inline-block;font-size:.87rem;font-weight:730;padding:6px 10px;border-radius:28px}
+.status.fresh{color:var(--deep);background:var(--sea)}
+.status.busy{color:#795019;background:#fff0c8}
+.status.done{color:#25614a;background:#e6f4eb}
+.adres{grid-template-columns:1fr 1.1fr auto;padding-block:22px}
+.adres:first-child{border-top:0;padding-top:0}
+.adres:last-child{padding-bottom:0}
+.adres h2{font-size:1.23rem;margin-bottom:6px}
+.adres button{margin-top:27px}
+.detail{grid-template-columns:1.35fr 1fr;align-items:start;gap:24px}
+.detail>*{min-width:0}
+.beheer dl{display:grid;grid-template-columns:minmax(115px,30%) 1fr;gap:12px;margin:20px 0}
+.beheer dd{margin:0;font-weight:600}
+.beheer .bericht{white-space:pre-wrap;margin-top:12px}
+.beheer .opvolging{grid-template-columns:minmax(0,1fr)}
+.opvolging button{justify-self:start}
+.zending{grid-template-columns:1fr 1fr minmax(176px,.78fr);gap:22px}
+.zending details summary{cursor:pointer}
+.zending details p{margin:10px 0;font-size:.94rem}
+.zending details form{padding:8px 0}
+.beheer .zending:last-child,.beheer .aanvraag:last-child{padding-bottom:0}
+@media(max-width:1100px){
+ .filters{grid-template-columns:1fr 1fr 1fr}
+ .filters .text-btn{text-align:center}
+ .aanvraag{grid-template-columns:1fr 1fr 1fr 1fr}
+ .aanvraag>span:nth-child(5){grid-column:span 3}
+ .detail{grid-template-columns:1fr 1fr}
+}
+@media(max-width:850px){
+ .beheerbalk{grid-template-columns:1fr auto;gap:15px;padding-block:16px}
+ .beheerbalk nav{grid-column:1/-1;grid-row:2;justify-content:start}
+ .beheerbalk .wordmark{font-size:1.24rem}
+ .cijfers{grid-template-columns:1fr 1fr;gap:10px}
+ .detail{grid-template-columns:1fr;gap:0}
+ .adres,.zending{grid-template-columns:1fr 1fr;gap:16px}
+ .adres>div{grid-column:1/-1}
+ .adres{grid-template-columns:1fr auto;align-items:end}
+ .zending>:nth-child(3){grid-column:1/-1}
+}
+@media(max-width:680px){
+ .filters,.aanvraag{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .aanvraag>span:nth-child(5){grid-column:auto}
+ .beheerbalk nav a{padding:8px 14px}
+ .beheer .adres,.beheer .zending{grid-template-columns:1fr;gap:10px}
+ .adres button{margin-top:0;justify-self:start}
+ .beheer dl{grid-template-columns:1fr;gap:3px}
+ .beheer dd{margin-bottom:7px}
+}
+@media(max-width:440px){
+ .beheerbalk{gap:12px 4px;font-size:.88rem}
+ .beheerbalk .wordmark{font-size:1.075rem}
+ .filters{grid-template-columns:1fr;gap:10px}
+ .cijfers a{font-size:.9rem;padding:13px}
+}

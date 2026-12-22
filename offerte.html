@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="assets/pizza.svg">
+  <title>Gratis pizzaoffertes aanvragen | Pizzafoodtrucks.be</title>
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="preload" href="assets/ft-9170.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="pizza.css">
+  <link rel="stylesheet" href="offerte.css">
+  <script defer src="gemeenten.js"></script>
+  <script defer src="gedeeld.js"></script>
+  <script defer src="verzend.js"></script>
+  <script defer src="offerte.js"></script>
+</head>
+<body class="quote-page">
+<header class="site-head"><div class="wrap bar">
+ <a class="wordmark" href="./" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
+ <div class="head-actions"><button id="support" aria-label="Hulp bij je aanvraag"><i data-icon="help"></i> Hulp</button><a class="exit" href="./"><span>Terug naar</span> home</a></div>
+</div></header>
+<main class="quote-layout">
+ <aside class="quote-scene">
+  <div>
+   <h1>Eén aanvraag,<br>meerdere <span class="swash">offertes.<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 17C86 2 249-6 347 8Q356 9 358 14C330 11 316 10 298 11L328 15C197 8 95 13 7 22Q1 21 1 17Z"/></svg></span></h1>
+   <p>Vertel ons over je feest. Wij contacteren de pizzafoodtrucks die bij je wensen passen. Je aanvraag is gratis en vrijblijvend.</p>
+  </div>
+ </aside>
+ <div class="quote-pane">
+  <form id="quote-form" method="post" novalidate>
+   <input type="text" name="website" tabindex="-1" autocomplete="off" hidden>
+   <nav id="progress" aria-label="Stappen van je aanvraag">
+    <button type="button" data-go="0" aria-current="step">Je feest</button>
+    <button type="button" data-go="1" disabled>Je wensen</button>
+    <button type="button" data-go="2" disabled>Contact</button>
+    <button type="button" data-go="3" disabled>Overzicht</button>
+   </nav>
+   <section class="stage">
+    <h2 tabindex="-1">Wat organiseer je?</h2>
+    <fieldset id="occasion"><legend class="sr">Kies een gelegenheid</legend><div class="occasions"></div></fieldset>
+    <div class="two-fields">
+     <div class="control">
+      <label for="q-date">Datum van je feest</label>
+      <input id="q-date" type="date" required>
+      <label class="inline"><input type="checkbox" id="no-date"> Datum nog niet bekend</label>
+     </div>
+     <div class="control">
+      <label for="guests">Hoeveel gasten verwacht je?</label>
+      <div class="with-icon"><i data-icon="people"></i><input id="guests" type="number" step="1" inputmode="numeric" min="1" required placeholder="Bv. 80"></div>
+     </div>
+    </div>
+    <div class="control">
+     <label for="q-place">Waar vindt je feest plaats?</label>
+     <div class="with-icon"><i data-icon="pin"></i><input id="q-place" autocomplete="off" placeholder="Postcode of gemeente" required maxlength="80"><div id="q-places" class="popover places" hidden></div></div>
+    </div>
+    <details class="additional" id="timing"><summary>Tijdstip en adres toevoegen <span>(optioneel)</span></summary>
+     <div class="two-fields">
+      <div class="control"><label for="from">Start bediening</label><input id="from" type="time"></div>
+      <div class="control"><label for="to">Einde bediening</label><input id="to" type="time"></div>
+     </div>
+     <div class="two-fields address">
+      <div class="control"><label for="street">Straat</label><input id="street" placeholder="Bv. Kerkstraat" maxlength="120"></div>
+      <div class="control"><label for="number">Huisnummer</label><input id="number" placeholder="Bv. 12A" maxlength="20"></div>
+     </div>
+    </details>
+   </section>
+   <section class="stage" hidden>
+    <h2 tabindex="-1">Welke pizzaformule wil je?</h2>
+    <p>Kies gerust meerdere formules. Heb je geen voorkeur? Dan mag je dit overslaan.</p>
+    <fieldset id="dishes"><legend class="sr">Je favoriete pizzaformules</legend>
+     <div id="pic-options"></div>
+    </fieldset>
+    <div class="control">
+      <label for="budget">Budget per persoon <span>(optioneel)</span></label>
+      <div class="select"><select id="budget"><option value="">Nog geen budget bepaald</option><option>Minder dan € 15</option><option>€ 15 tot € 25</option><option>€ 25 tot € 40</option><option>€ 40 tot € 60</option><option>Meer dan € 60</option></select><i data-icon="down"></i></div>
+    </div>
+    <div class="control"><label for="notes">Waar moeten we nog rekening mee houden? <span>(optioneel)</span></label>
+      <textarea id="notes" rows="3" maxlength="1800" placeholder="Bv. We willen starten met hapjes. Zes gasten eten vegetarisch."></textarea>
+    </div>
+   </section>
+   <section class="stage" hidden>
+    <h2 tabindex="-1">Hoe kunnen we je bereiken?</h2>
+    <p>Je aanvraag komt bij ons team terecht. We nemen contact op met de pizzafoodtrucks die bij je feest passen.</p>
+    <div class="control"><label for="name">Naam</label><input id="name" autocomplete="name" required type="text" maxlength="100" placeholder="Voor- en achternaam"></div>
+    <div class="control"><label for="email">E-mailadres</label><input id="email" autocomplete="email" type="email" required maxlength="200" placeholder="naam@voorbeeld.be"></div>
+    <div class="control"><label for="phone">Telefoonnummer</label><input id="phone" autocomplete="tel" type="tel" required maxlength="25" placeholder="Bv. 0470 12 34 56"></div>
+   </section>
+   <section class="stage" hidden>
+    <h2 tabindex="-1">Klopt je aanvraag?</h2>
+    <p>Kijk je gegevens nog even na. Je kan elke stap aanpassen.</p>
+    <div id="summary"></div>
+    <p class="privacy-note">We gebruiken je gegevens om je aanvraag te behandelen. <a class="text-btn" href="privacy.html" target="_blank" rel="noopener">Lees hoe we dat doen</a>.</p>
+   </section>
+   <section class="stage thanks" hidden>
+    <div class="done"><i data-icon="check"></i></div>
+    <h2 tabindex="-1">We hebben je aanvraag ontvangen</h2>
+    <p>Bedankt! Ons team bekijkt je aanvraag en contacteert de pizzafoodtrucks die bij je feest passen.</p>
+    <p id="reference"></p>
+    <div class="modal-actions"><a class="btn primary" href="./">Terug naar de homepage</a><button type="button" id="again" class="text-btn">Nieuwe aanvraag</button></div>
+   </section>
+   <div id="problem" tabindex="-1" role="alert" hidden></div>
+   <div class="q-actions">
+    <button id="back" class="text-btn" type="button" hidden>Vorige stap</button>
+    <button id="forward" class="btn primary" type="submit">Verder naar je wensen</button>
+   </div>
+  </form>
+ </div>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>

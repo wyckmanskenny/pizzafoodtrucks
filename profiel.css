@@ -1,0 +1,143 @@
+/* De hoofdnavigatie, knoppen, fotokaarten en voet volgen de directory. */
+.profiel .site-head{border-bottom:1px solid var(--line)}
+.profiel .bar{justify-content:space-between}
+.profiel .head-actions{gap:clamp(1.25rem,3.8vw,3.8rem)}
+.profiel .back-link:hover{color:var(--deep)}
+.profiel .top-mobile{display:none}
+.profiel .intro{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(2.4rem,5.3vw,6rem);padding-block:clamp(2rem,4vw,4.25rem) clamp(2.4rem,4.4vw,4.5rem)}
+.profiel .intro-copy{min-width:0;max-width:37rem;padding-bottom:0}
+.profiel h1{font-size:clamp(3.4rem,5.24vw,5.5rem);line-height:1.025;font-weight:835;letter-spacing:-.061em}
+.profiel .name-long{font-size:clamp(2.6rem,4.25vw,4.7rem)}
+.profiel .intro .lead{max-width:29em;line-height:1.53;letter-spacing:-.016em;margin:1.85em 0 .85em}
+.profiel .intro .btn{min-height:54px;padding-inline:1.8rem;white-space:normal;text-align:center}
+.profiel .smallprint{margin-top:.95rem;font-size:.95rem;color:var(--muted)}
+.profiel .info{background:var(--soft);padding-block:clamp(2.65rem,5.4vw,5.7rem)}
+.profiel .info-inner{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2.4rem,5.3vw,6rem);align-items:start}
+.profiel .info-copy{max-width:34rem}
+.profiel .info h2{margin-bottom:1.1rem;line-height:1.12}
+.profiel .info p{font-size:1.05rem;line-height:1.65}
+.profiel .info p+p{margin-top:.9rem}
+.profiel .info .text-btn{display:inline-block;margin-top:1.36rem}
+.profiel dl{margin:0}
+.profiel dl>div{display:grid;grid-template-columns:7.25rem 1fr;gap:1.15rem;border-top:1px solid var(--line);padding-block:1.13rem}
+.profiel dl>div:first-child{padding-top:.25rem;border-top:0}
+.profiel dl>div:last-child{padding-bottom:0}
+.profiel dt{font-weight:760;letter-spacing:-.024em}
+.profiel dd{min-width:0;line-height:1.57;margin:0}
+.profiel .gebied+.gebied{margin-top:.54rem}
+.profiel .gebied strong{font-weight:645;display:block}
+.profiel .related{padding-block:clamp(2.7rem,5.45vw,5.55rem)}
+.profiel .section-head{justify-content:space-between;align-items:baseline;gap:1rem}
+.profiel .related .truck-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profiel .related .truck-img{aspect-ratio:1.58}
+.profiel .related .truck-title{margin:.92rem 0 .28rem}
+.profiel .related .text-btn{flex-shrink:0}
+.profiel .related .truck-body{height:100%}
+.profiel .wordmark{white-space:nowrap}
+.profiel .foot-bottom a:hover{color:var(--deep)}
+@media(max-width:1020px){
+ .profiel .intro,.profiel .info-inner{gap:2.35rem}
+ .profiel .intro-copy{padding-bottom:1rem}
+ .profiel .intro .lead{font-size:1.09rem}
+ .profiel h1{font-size:clamp(2.7rem,5.6vw,3.6rem)}
+ .profiel .name-long{font-size:4.15vw}
+ .profiel dl>div{grid-template-columns:1fr;gap:.45rem}
+}
+@media(max-width:800px){
+ .profiel .head-actions{gap:1.1rem}
+ .profiel .intro,.profiel .info-inner{gap:1.6rem}
+ .profiel .intro .lead{margin:1.85rem 0 .8rem;font-size:1.035rem}
+ .profiel .intro .btn{padding-inline:1.4rem}
+ .profiel .related .truck-list{gap:1rem}
+ .profiel .related .truck h3{font-size:1.06rem}
+}
+@media(max-width:700px){
+ .profiel .head-actions .back-link{display:none}
+ .profiel .top-mobile{display:inline-block;color:var(--deep);font-weight:680;line-height:1.4;font-size:.96rem;padding-block:1rem;text-decoration:underline;text-underline-offset:.2rem}
+ .profiel .intro,.profiel .info-inner{grid-template-columns:minmax(0,1fr)}
+ .profiel .intro{padding-block:0 2.45rem;gap:1.35rem}
+ .profiel .intro-copy{padding:0}
+ .profiel h1{font-size:clamp(2.42rem,10vw,3.9rem)}
+ .profiel .name-long{font-size:clamp(1.89rem,8.35vw,3.35rem)}
+ .profiel .intro .lead{font-size:1.06rem;margin:1.58rem 0 .8rem}
+ .profiel .intro .btn{min-height:50px}
+ .profiel .smallprint{margin-top:.75rem}
+ .profiel .info p{font-size:1rem}
+ .profiel .info-inner{gap:2rem}
+ .profiel .info h2,.profiel .related h2{font-size:1.79rem}
+ .profiel dl>div{grid-template-columns:7.25rem 1fr;gap:.75rem}
+ .profiel .related .section-head{align-items:flex-start;flex-direction:column;gap:.75rem}
+ .profiel .related .truck-list{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+ .profiel .related .truck-body{display:grid;grid-template-columns:36% minmax(0,1fr);gap:.25rem 1rem;align-items:center}
+ .profiel .related .truck-img{grid-column:1;grid-row:1/3;aspect-ratio:1.35}
+ .profiel .related .truck-title{align-self:end;margin:0}
+ .profiel .related .truck h3{font-size:1.14rem}
+ .profiel .related .meta{align-self:start}
+}
+@media(max-width:475px){
+ .profiel .intro .btn{width:100%}
+ .profiel .smallprint{text-align:center}
+ .profiel dl>div{grid-template-columns:1fr;gap:.32rem}
+ .profiel .related .truck-img{border-radius:12px}
+ .profiel .related .truck-body{gap:.15rem .9rem}
+}
+@media(max-width:390px){
+ .profiel .intro .btn{padding-inline:1rem;font-size:.98rem}
+ .profiel .related .truck h3{font-size:1.05rem}
+ .profiel .related .meta{font-size:.93rem}
+}
+@media(max-width:350px){
+ .profiel .head-actions .btn{font-size:.76rem;padding-inline:.63rem}
+ .profiel .related .truck h3{font-size:.98rem}
+}
+.profiel .area-link{display:flex;width:fit-content;gap:.45rem;align-items:center;color:var(--deep);font-weight:700;letter-spacing:-.018em;text-decoration:underline;text-underline-offset:.2em;margin-bottom:1.8rem;min-height:32px}
+.profiel .area-link:hover{color:var(--ink)}
+.profiel .area-link svg,.photos svg,#photo-viewer svg{width:1.33rem;height:1.33rem;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.profiel #werkgebied{scroll-margin-top:2rem}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.45rem,.77vw,.8rem);min-width:0}
+.photos a{position:relative;display:block;aspect-ratio:1.56;border-radius:calc(var(--radius) * .66);overflow:hidden;background:var(--soft)}
+.photos a:first-child{grid-column:1/-1;aspect-ratio:1.55;border-radius:var(--radius)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos a span{position:absolute;display:flex;align-items:center;gap:.48rem;bottom:1.05rem;right:1.05rem;padding:.57rem .88rem;font-size:.94rem;font-weight:720;letter-spacing:-.025em;border-radius:999px;background:white;box-shadow:0 2px 6px #0002}
+.photos a:hover span{color:var(--deep)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .photos img{transition:transform .32s ease}
+ .photos a:hover img{transform:scale(1.035)}
+}
+#photo-viewer{--photo-pad:clamp(.8rem,2.1vw,2.2rem);background:transparent;color:#fff;width:100%;height:100%;max-width:none;max-height:none;max-height:100dvh;border-radius:0}
+#photo-viewer[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--photo-pad) calc(60px + var(--photo-pad))}
+#photo-viewer::backdrop{background:rgb(17 13 10 / .95)}
+#photo-viewer .photo-slide{display:flex;align-items:center;flex-direction:column;gap:1rem;min-height:0;max-width:100%;max-height:100%}
+#photo-viewer img{object-fit:contain;touch-action:pan-y pinch-zoom;width:auto;height:auto;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);min-height:0;max-width:100%;border-radius:.5rem}
+#photo-viewer p{text-align:center;font-size:1rem;line-height:1.45;max-width:48rem}
+#photo-viewer button{display:grid;place-items:center;position:absolute;border-radius:50%;width:48px;height:48px;color:var(--ink);background:#fff;top:calc(50% - 24px)}
+#photo-viewer button:hover{background:var(--sea);color:var(--deep)}
+#photo-viewer .photo-close{top:var(--photo-pad);right:var(--photo-pad)}
+#photo-viewer .photo-next{right:var(--photo-pad)}
+#photo-viewer .photo-prev{left:var(--photo-pad)}
+#photo-viewer button svg{width:1.6rem;height:1.6rem}
+@media(min-width:701px) and (max-width:1020px){
+ .photos a:first-child{aspect-ratio:1.1}
+ .photos a{aspect-ratio:1.05}
+ .profiel .area-link{margin-bottom:1.3rem}
+}
+@media(max-width:700px){
+ .photos a:first-child{aspect-ratio:1.75}
+ .photos a{aspect-ratio:1.68}
+ .photos a span{font-size:.84rem;bottom:.65rem;right:.65rem;padding:.48rem .7rem;gap:.38rem}
+ .photos svg{width:1.14rem;height:1.14rem}
+ .profiel .area-link{margin-bottom:1.1rem}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #photo-viewer[open]{padding:4.7rem .75rem calc(5rem + env(safe-area-inset-bottom))}
+ #photo-viewer img{max-height:calc(100vh - 15rem);max-height:calc(100dvh - 15rem)}
+ #photo-viewer p{font-size:.95rem}
+ #photo-viewer button:not(.photo-close){top:auto;bottom:calc(1.15rem + env(safe-area-inset-bottom))}
+ #photo-viewer .photo-next{right:calc(50% - 65px)}
+ #photo-viewer .photo-prev{left:calc(50% - 65px)}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #photo-viewer img{max-height:calc(100vh - 5.5rem);max-height:calc(100dvh - 5.5rem)}
+ #photo-viewer p{font-size:.83rem}
+ #photo-viewer .photo-slide{gap:.65rem}
+}

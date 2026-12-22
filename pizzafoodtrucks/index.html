@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pizzafoodtrucks vergelijken en huren | Pizzafoodtrucks.be</title>
+  <meta name="description" content="Zoek een pizzafoodtruck voor je feest. Bekijk foto’s, vergelijk formules en vind pizzabakkers die naar jouw regio komen. Vraag vrijblijvend een offerte aan.">
+  <link rel="canonical" href="https://www.pizzafoodtrucks.be/pizzafoodtrucks/">
+  <meta property="og:title" content="Vind een pizzafoodtruck voor je feest">
+  <meta property="og:description" content="Van houtovenpizza tot pizzahoorntjes. Ontdek de formules en vraag een offerte aan bij je favoriete pizzabakker.">
+  <meta property="og:image" content="https://www.pizzafoodtrucks.be/assets/ft-9017.webp">
+  <meta property="og:url" content="https://www.pizzafoodtrucks.be/pizzafoodtrucks/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="stylesheet" href="pizza.css">
+  <link rel="stylesheet" href="pizzafoodtrucks/overzicht.css">
+  <script defer src="aanbod.js"></script>
+  <script defer src="gemeenten.js"></script>
+  <script defer src="gedeeld.js"></script>
+  <script defer src="directory.js"></script>
+  <script defer src="filters.js"></script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="catalogue">
+<a href="pizzafoodtrucks/#inhoud" class="skip">Naar de inhoud</a>
+<header class="site-head pf-head"><div class="wrap bar">
+ <a class="wordmark" href="/" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
+ <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+  <a href="/pizzafoodtrucks/">Pizzafoodtrucks</a>
+  <div class="drop"><button data-dropdown="feest-menu" aria-expanded="false" aria-controls="feest-menu">Feesten <i data-icon="down"></i></button>
+  <div class="popover nav-dropdown" id="feest-menu" hidden><a href="/pizzafoodtrucks/?feest=bedrijfsfeest">Bedrijfsfeest</a><a href="/pizzafoodtrucks/?feest=trouwfeest">Trouwfeest</a><a href="/pizzafoodtrucks/?feest=verjaardag">Verjaardag</a><a href="/pizzafoodtrucks/?feest=privefeest">Privéfeest</a><a href="/pizzafoodtrucks/?feest=festival">Festival</a><a href="/pizzafoodtrucks/?feest=communie">Communiefeest</a><a href="/#feesten">Alle feesten</a></div></div>
+  <a href="/inspiratie/">Inspiratie</a>
+  <a href="/contact.html">Contact</a>
+ </nav>
+ <div class="head-actions">
+  <button data-favorites class="heart-btn" aria-label="Mijn favorieten"><i data-icon="heart"></i><b hidden id="favorite-count"></b></button>
+  <a class="btn primary" href="/offerte.html" aria-label="Offerte aanvragen"><span class="cta-full">Offerte aanvragen</span><span class="cta-short">Offerte</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu" data-dropdown="mob-menu"><i data-icon="menu"></i></button>
+ </div>
+</div>
+<nav id="mob-menu" aria-label="Mobiel menu" class="popover" hidden>
+ <a href="/pizzafoodtrucks/">Alle pizzafoodtrucks</a><a href="/#feesten">Feesten</a>
+ <button data-favorites>Mijn favorieten</button><a href="/inspiratie/">Inspiratie</a>
+ <a href="/#werkwijze">Hoe werkt het?</a><a href="/contact.html">Contact</a><a href="/aanmelden.html">Je foodtruck aanmelden</a>
+</nav></header>
+<main id="inhoud">
+ <section class="catalogue-search" aria-labelledby="catalogue-title">
+  <div class="wrap">
+   <div class="catalogue-intro">
+    <h1 id="catalogue-title">Vind een pizzafoodtruck</h1>
+    <button type="button" data-favorites class="my-saved" aria-label="Mijn favorieten"><i data-icon="heart"></i><span>Mijn favorieten</span></button>
+   </div>
+   <form id="searchbar" data-catalogue role="search" aria-label="Zoek pizzafoodtrucks" autocomplete="off">
+    <label class="catalogue-name"><i data-icon="search"></i><input id="truck-name" type="search" maxlength="80" placeholder="Zoek op naam" aria-label="Zoek een pizzafoodtruck op naam"></label>
+    <div class="filter-field" data-field="loc">
+     <button type="button" class="filter-toggle" data-dropdown="loc-panel" aria-controls="loc-panel" aria-expanded="false"><i data-icon="pin"></i><span>Alle regio’s</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="loc-panel" role="group" aria-label="Regio’s" hidden></div>
+    </div>
+    <div class="filter-field" data-field="food">
+     <button type="button" class="filter-toggle" data-dropdown="food-panel" aria-controls="food-panel" aria-expanded="false"><i data-icon="fork"></i><span>Voorkeuren</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="food-panel" role="group" aria-label="Pizzavoorkeuren" hidden></div>
+    </div>
+    <div class="filter-field" data-field="event">
+     <button type="button" class="filter-toggle" data-dropdown="event-panel" aria-controls="event-panel" aria-expanded="false"><i data-icon="calendar"></i><span>Elk feest</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="event-panel" role="group" aria-label="Feesten" hidden></div>
+    </div>
+    <button type="submit" class="btn primary search-now">Toon resultaten</button>
+   </form>
+  </div>
+ </section>
+ <div class="wrap">
+  <div class="formula-bar" role="group" aria-label="Pizzaformule">
+    <button type="button" data-formula="" aria-pressed="true"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M7.5 11a10 10 0 0 1 11-4.6M24.5 21a10 10 0 0 1-10 4.7"/><circle cx="13" cy="13" r="2"/><circle cx="21" cy="15" r="2"/><circle cx="14" cy="21" r="2"/></svg>Alle formules</button>
+    <button type="button" data-formula="Houtoven" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23v-3a13 13 0 0 1 26 0v3H3Zm5 0v-3a8 8 0 0 1 16 0v3M2 27h28M11 8V3h5v4"/><path d="M15 23c-4-3 1-5 1-8 3 3 5 6 1 8"/></svg>Houtoven</button>
+    <button type="button" data-formula="Italiaanse pizza" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="m5 7 11 22L27 7Q16 0 5 7Zm2 4q9-6 18 0"/><circle cx="14" cy="14" r="2"/><path d="M21 15q-6 0-5 5 4 0 5-5Z"/></svg>Italiaanse pizza</button>
+    <button type="button" data-formula="Pizzahoorntjes" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10q8-5 18 0L16 29 7 10Zm0 0q8 6 18 0m-15-1Q7 1 15 6q4-6 7 2m-11 10 10-3m-8 8 5-2"/></svg>Pizzahoorntjes</button>
+    <button type="button" data-formula="Pizza en pasta" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h26q-1 7-10 9h-6Q5 25 3 18Zm7 10h12M7 18q-1-8 8-7t7 7m-12 0c0-6 9-5 9 0m-2-7q8-3 9 7M14 11Q12 6 16 4m0 7 4-8m3 1-4 6"/></svg>Pizza en pasta</button>
+    <button type="button" data-formula="Retrofoodtruck" aria-pressed="false"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23V9q0-3 3-3h14v17H10m10-13h5l4 7v6h-2m-7 0h1M5 23H3M7 10h9v7H7zm15 7h6"/><circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg>Retrofoodtruck</button>
+  </div>
+  <section id="trucks" aria-labelledby="trucks-title">
+   <div class="section-head">
+    <h2 id="trucks-title" aria-live="polite" tabindex="-1">Alle pizzafoodtrucks</h2>
+    <button id="see-all" class="text-btn" hidden>Bekijk alle pizzafoodtrucks</button>
+    <label class="catalogue-sort"><select id="sort-trucks" aria-label="Sorteer pizzafoodtrucks"><option value="">Standaard</option><option value="az">Naam A tot Z</option><option value="za">Naam Z tot A</option></select><i data-icon="down"></i></label>
+   </div>
+   <div id="found">
+    <p id="result-info" class="muted"></p>
+    <div id="filter-row"></div>
+   </div>
+   <div class="truck-list" id="truck-list">
+     <article class="truck"><a class="truck-body" href="foodtruck/attorno-pizza/"><div class="truck-img"><img loading="lazy" src="assets/ft-9017.webp" alt="Pizza op een schep in de houtoven van Attorno"></div><div class="truck-title"><h3>Attorno Pizza</h3></div><p class="meta">Houtoven</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/cono-belgium/"><div class="truck-img"><img loading="lazy" src="assets/ft-8750.webp" alt="Versgebakken pizzahoorntjes van Cono Belgium"></div><div class="truck-title"><h3>Cono Belgium</h3></div><p class="meta">Pizzahoorntjes</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/pizza-florentino/"><div class="truck-img"><img loading="lazy" src="assets/ft-9305.webp" alt="De gele retrofoodtruck van Pizza Florentino"></div><div class="truck-title"><h3>Pizza Florentino</h3></div><p class="meta">Retrofoodtruck</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/louis-pizza/"><div class="truck-img"><img loading="lazy" src="assets/ft-8838.webp" alt="Pizza met tomaat, basilicum en verse kaas van Louis’ Pizza"></div><div class="truck-title"><h3>Louis’ Pizza</h3></div><p class="meta">Italiaanse pizza</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/amici-del-forno/"><div class="truck-img"><img loading="lazy" src="assets/ft-7557.webp" alt="Pizza op de ovenvloer bij Amici Del Forno"></div><div class="truck-title"><h3>Amici Del Forno</h3></div><p class="meta">Houtoven</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/mr-pasta-pizza/"><div class="truck-img"><img loading="lazy" src="assets/ft-9789.webp" alt="De groene wagen van Mr. Pasta &amp; Pizza op een feestlocatie"></div><div class="truck-title"><h3>Mr. Pasta &amp; Pizza</h3></div><p class="meta">Pizza en pasta</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/pizzalicious/"><div class="truck-img"><img loading="lazy" src="assets/ft-8662.webp" alt="Pizza met olijven en ham van Pizzalicious"></div><div class="truck-title"><h3>Pizzalicious</h3></div><p class="meta">Houtoven</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/ardore/"><div class="truck-img"><img loading="lazy" src="assets/ft-9170.webp" alt="Pizza in de brandende houtoven van Ardore"></div><div class="truck-title"><h3>Ardore</h3></div><p class="meta">Houtoven</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/retro-rent/"><div class="truck-img"><img loading="lazy" src="assets/ft-9775.webp" alt="Een pizza in een open doos bij de foodtruck van Retro-Rent"></div><div class="truck-title"><h3>Retro-Rent</h3></div><p class="meta">Pizza en pasta</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/buon-appetito/"><div class="truck-img"><img loading="lazy" src="assets/ft-7385.webp" alt="Retrocaravan van Buon Appetito met rood geruite tafelkleden"></div><div class="truck-title"><h3>Buon Appetito</h3></div><p class="meta">Retrofoodtruck</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/de-pizzaman/"><div class="truck-img"><img loading="lazy" src="assets/ft-9696.webp" alt="Vers belegde pizza met het kaartje van De pizzaman"></div><div class="truck-title"><h3>De pizzaman</h3></div><p class="meta">Houtoven</p></a></article>
+     <article class="truck"><a class="truck-body" href="foodtruck/concepts-catering/"><div class="truck-img"><img loading="lazy" src="assets/ft-9357.webp" alt="Belegde pizzabodems van Concepts-catering voor ze de oven in gaan"></div><div class="truck-title"><h3>Concepts-catering</h3></div><p class="meta">Pizza en pasta</p></a></article>
+   </div>
+   <div id="empty" hidden><h3>Geen pizzafoodtruck gevonden</h3><p>Probeer een andere regio of laat een van je voorkeuren weg.</p><div class="modal-actions"><button class="btn primary" data-reset>Toon alle pizzafoodtrucks</button><a class="text-btn" href="offerte.html">Vraag een offerte aan</a></div></div>
+   <noscript><p>Schakel JavaScript in om de foodtrucks te filteren en je favorieten te bewaren.</p></noscript>
+  </section>
+  <aside class="catalogue-offer">
+   <div><h2>Wie bakt de pizza’s op jouw feest?</h2><p>Vertel ons wat je zoekt. We vragen een voorstel aan de pizzabakkers die bij je feest passen.</p></div>
+   <a class="btn primary" href="offerte.html">Vraag gratis offertes aan</a>
+  </aside>
+ </div>
+</main>
+<footer class="pf-footer">
+ <div class="wrap pf-links">
+  <div><a class="wordmark" href="/" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a><p>Van een mobiele houtoven in de tuin tot een pizzatruck op je festival. Vind een pizzabakker die naar je feest komt.</p><a class="text-btn" href="/offerte.html">Vraag gratis offertes aan</a></div>
+  <nav aria-label="Aanbod"><h3>Pizzafoodtrucks</h3><a href="/pizzafoodtrucks/">Alle pizzatrucks</a><a href="/pizzafoodtrucks/?formule=houtoven">Houtovenpizza</a><a href="/#werkwijze">Hoe werkt het?</a><a href="/inspiratie/">Blog en inspiratie</a><a href="/#vragen">Veelgestelde vragen</a></nav>
+  <nav aria-label="Feesten"><h3>Jouw feest</h3><a href="/pizzafoodtrucks/?feest=bedrijfsfeest">Bedrijfsfeest</a><a href="/pizzafoodtrucks/?feest=trouwfeest">Trouwfeest</a><a href="/pizzafoodtrucks/?feest=verjaardag">Verjaardag</a><a href="/pizzafoodtrucks/?feest=privefeest">Privéfeest</a><a href="/pizzafoodtrucks/?feest=festival">Festival</a><a href="/pizzafoodtrucks/?feest=communie">Communiefeest</a></nav>
+  <nav aria-label="Platform"><h3>Voor uitbaters</h3><a href="/aanmelden.html">Sluit je aan</a><a href="/contact.html">Contacteer ons</a><a href="/contact.html?onderwerp=profiel">Je profiel aanpassen</a></nav>
+ </div>
+ <div class="wrap pf-bottom"><span>© Pizzafoodtrucks.be</span><a href="/privacy.html">Privacy</a><a href="/bronnen.txt">Beeldbronnen</a><a href="https://www.geonames.org/">Postcodes via GeoNames</a></div>
+</footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body>
+</html>

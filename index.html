@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pizzafoodtruck huren voor je feest | Pizzafoodtrucks.be</title>
+  <meta name="description" content="Vind een pizzafoodtruck voor je trouwfeest, tuinfeest of bedrijfsevent. Vergelijk houtovens, pizzahoorntjes en pizza met pasta. Vraag gratis een offerte aan.">
+  <link rel="canonical" href="https://www.pizzafoodtrucks.be/">
+  <meta property="og:title" content="Een pizzafoodtruck voor jouw feest?">
+  <meta property="og:description" content="Bekijk pizzafoodtrucks die naar je feest komen en vraag gratis een voorstel aan.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:url" content="https://www.pizzafoodtrucks.be/">
+  <meta property="og:image" content="https://www.pizzafoodtrucks.be/assets/ft-9170.webp">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/pizza.svg">
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ft-9170.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="stylesheet" href="pizza.css">
+  <script defer src="aanbod.js"></script>
+  <script defer src="gemeenten.js"></script>
+  <script defer src="gedeeld.js"></script>
+  <script defer src="directory.js"></script>
+  <script defer src="filters.js"></script>
+<link rel="stylesheet" href="/inspiratie.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a href="#inhoud" class="skip">Naar de inhoud</a>
+<header class="site-head pf-head"><div class="wrap bar">
+ <a class="wordmark" href="/" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
+ <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+  <a href="/pizzafoodtrucks/">Pizzafoodtrucks</a>
+  <div class="drop"><button data-dropdown="feest-menu" aria-expanded="false" aria-controls="feest-menu">Feesten <i data-icon="down"></i></button>
+  <div class="popover nav-dropdown" id="feest-menu" hidden><a href="/pizzafoodtrucks/?feest=bedrijfsfeest">Bedrijfsfeest</a><a href="/pizzafoodtrucks/?feest=trouwfeest">Trouwfeest</a><a href="/pizzafoodtrucks/?feest=verjaardag">Verjaardag</a><a href="/pizzafoodtrucks/?feest=privefeest">Privéfeest</a><a href="/pizzafoodtrucks/?feest=festival">Festival</a><a href="/pizzafoodtrucks/?feest=communie">Communiefeest</a><a href="/#feesten">Alle feesten</a></div></div>
+  <a href="/inspiratie/">Inspiratie</a>
+  <a href="/contact.html">Contact</a>
+ </nav>
+ <div class="head-actions">
+  <button data-favorites class="heart-btn" aria-label="Mijn favorieten"><i data-icon="heart"></i><b hidden id="favorite-count"></b></button>
+  <a class="btn primary" href="/offerte.html" aria-label="Offerte aanvragen"><span class="cta-full">Offerte aanvragen</span><span class="cta-short">Offerte</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mob-menu" data-dropdown="mob-menu"><i data-icon="menu"></i></button>
+ </div>
+</div>
+<nav id="mob-menu" aria-label="Mobiel menu" class="popover" hidden>
+ <a href="/pizzafoodtrucks/">Alle pizzafoodtrucks</a><a href="/#feesten">Feesten</a>
+ <button data-favorites>Mijn favorieten</button><a href="/inspiratie/">Inspiratie</a>
+ <a href="/#werkwijze">Hoe werkt het?</a><a href="/contact.html">Contact</a><a href="/aanmelden.html">Je foodtruck aanmelden</a>
+</nav></header>
+<main id="inhoud">
+ <section class="hero">
+  <div class="hero-photo"></div>
+  <div class="wrap hero-inner">
+   <h1>Een pizzafoodtruck<br>voor <span class="swash">jouw feest?<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M1 17C86 2 249-6 347 8Q356 9 358 14C330 11 316 10 298 11L328 15C197 8 95 13 7 22Q1 21 1 17Z"/></svg></span></h1>
+   <p class="lead">Vind een pizzabakker in je buurt en laat je gasten meegenieten van de eerste pizza die uit de oven komt.</p>
+   <form id="searchbar" role="search" class="finder" autocomplete="off">
+    <div class="filter-field" data-field="loc">
+     <button type="button" class="filter-toggle" data-dropdown="loc-panel" aria-controls="loc-panel" aria-expanded="false"><i data-icon="pin"></i><span>Alle regio’s</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="loc-panel" role="group" aria-label="Regio’s" hidden></div>
+    </div>
+    <div class="filter-field" data-field="food">
+     <button type="button" class="filter-toggle" data-dropdown="food-panel" aria-controls="food-panel" aria-expanded="false"><i data-icon="fork"></i><span>Alle formules</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="food-panel" role="group" aria-label="Formules" hidden></div>
+    </div>
+    <div class="filter-field" data-field="event">
+     <button type="button" class="filter-toggle" data-dropdown="event-panel" aria-controls="event-panel" aria-expanded="false"><i data-icon="calendar"></i><span>Elk feest</span><i data-icon="down"></i></button>
+     <div class="popover filter-panel" id="event-panel" role="group" aria-label="Feesten" hidden></div>
+    </div>
+    <button type="submit" class="btn primary search-now"><i data-icon="search"></i>Zoek foodtrucks</button>
+   </form>
+   <p class="hero-shortcut">Liever meteen prijzen vergelijken? <a href="offerte.html">Vraag gratis offertes aan</a></p>
+  </div>
+ </section>
+ <div class="wrap" id="explore">
+  <section id="trucks" class="section" aria-labelledby="trucks-title">
+   <div class="section-head">
+    <h2 id="trucks-title" tabindex="-1">Pizzafoodtrucks in de kijker</h2>
+    <button id="see-all" class="text-btn" hidden>Bekijk alle pizzafoodtrucks</button><a class="text-btn" href="/pizzafoodtrucks/">Bekijk alle pizzafoodtrucks</a>
+   </div>
+   <div id="found" hidden>
+    <p id="result-info" class="muted" aria-live="polite"></p>
+    <div id="filter-row"></div>
+   </div>
+   <div class="truck-list" id="truck-list">
+    <article class="truck"><a href="foodtruck/attorno-pizza/"><h3>Attorno Pizza</h3><p class="meta">Houtoven</p></a></article>
+    <article class="truck"><a href="foodtruck/cono-belgium/"><h3>Cono Belgium</h3><p class="meta">Pizzahoorntjes</p></a></article>
+    <article class="truck"><a href="foodtruck/pizza-florentino/"><h3>Pizza Florentino</h3><p class="meta">Retrofoodtruck</p></a></article>
+    <article class="truck"><a href="foodtruck/louis-pizza/"><h3>Louis’ Pizza</h3><p class="meta">Italiaanse pizza</p></a></article>
+    <article class="truck"><a href="foodtruck/amici-del-forno/"><h3>Amici Del Forno</h3><p class="meta">Houtoven</p></a></article>
+    <article class="truck"><a href="foodtruck/mr-pasta-pizza/"><h3>Mr. Pasta &amp; Pizza</h3><p class="meta">Pizza en pasta</p></a></article>
+    <article class="truck"><a href="foodtruck/pizzalicious/"><h3>Pizzalicious</h3><p class="meta">Houtoven</p></a></article>
+    <article class="truck"><a href="foodtruck/ardore/"><h3>Ardore</h3><p class="meta">Houtoven</p></a></article>
+    <article class="truck"><a href="foodtruck/retro-rent/"><h3>Retro-Rent</h3><p class="meta">Pizza en pasta</p></a></article>
+    <article class="truck"><a href="foodtruck/buon-appetito/"><h3>Buon Appetito</h3><p class="meta">Retrofoodtruck</p></a></article>
+    <article class="truck"><a href="foodtruck/de-pizzaman/"><h3>De pizzaman</h3><p class="meta">Houtoven</p></a></article>
+    <article class="truck"><a href="foodtruck/concepts-catering/"><h3>Concepts-catering</h3><p class="meta">Pizza en pasta</p></a></article>
+   </div>
+   <div id="empty" hidden><h3>Geen pizzafoodtruck gevonden</h3><p>Probeer een andere formule of laat de pizzabakkers zelf een voorstel doen.</p><div class="modal-actions"><button class="btn primary" data-reset>Toon alle pizzafoodtrucks</button><a class="text-btn" href="offerte.html">Vraag offertes aan</a></div></div>
+   <noscript><p>Schakel JavaScript in om de foodtrucks te filteren.</p></noscript>
+  </section>
+  <section id="feesten" class="pf-events">
+  <h2>Een pizzafoodtruck voor elk feest</h2><div class="pf-grid"><a href="/pizzafoodtrucks/?feest=bedrijfsfeest"><i data-icon="work"></i><span><strong>Bedrijfsfeest</strong>Van teamlunch tot personeelsfeest.</span></a><a href="/pizzafoodtrucks/?feest=trouwfeest"><i data-icon="rings"></i><span><strong>Trouwfeest</strong>Een pizzabuffet of een late hap.</span></a><a href="/pizzafoodtrucks/?feest=verjaardag"><i data-icon="gift"></i><span><strong>Verjaardag</strong>Een tuinfeest voor jong en oud.</span></a><a href="/pizzafoodtrucks/?feest=privefeest"><i data-icon="people"></i><span><strong>Privéfeest</strong>Pizza delen met familie en vrienden.</span></a><a href="/pizzafoodtrucks/?feest=festival"><i data-icon="tent"></i><span><strong>Festival</strong>Verse pizza per punt of per stuk.</span></a><a href="/pizzafoodtrucks/?feest=communie"><i data-icon="sun"></i><span><strong>Communiefeest</strong>Ook voor je lentefeest.</span></a></div></section>
+  <section class="how" id="werkwijze">
+   <img src="assets/gallery/9305-3.webp" alt="Een punt pizza met gesmolten kaas van Pizza Florentino" loading="lazy" width="700" height="740">
+   <div class="how-copy">
+    <h2>Wie bakt de pizza’s op jouw feest?</h2>
+    <p class="pf-intro">Op Pizzafoodtrucks.be vind je alleen pizzabakkers die op locatie komen bakken. Bekijk hun foto’s en formules en ontdek wie er in je regio rijdt.</p>
+    <h3>Kies wat je wil serveren</h3>
+    <p>Een houtoven in de tuin, een pizzabuffet op je trouwfeest of pizzahoorntjes tijdens de receptie? Filter op je regio, de formule en het soort feest.</p>
+    <h3>Vraag een voorstel op maat</h3>
+    <p>Open het profiel van je favoriete foodtruck voor een persoonlijke offerte. Wil je prijzen vergelijken? Vertel ons over je feest en we bezorgen je aanvraag aan pizzabakkers die bij je wensen passen.</p>
+    <h3>Spreek alles af met de uitbater</h3>
+    <p>Vraag hoeveel pizza’s er per uur uit de oven komen, wat er in de prijs zit en hoeveel plaats de wagen nodig heeft. Je boekt rechtstreeks bij de uitbater.</p>
+    <a class="btn primary" href="offerte.html">Vergelijk gratis offertes</a>
+   </div>
+  </section>
+  <section class="leestips" aria-labelledby="tips-titel">
+ <div class="leeskop"><div><h2 id="tips-titel">Ideeën voor je pizzafeest</h2><p>Van de plaats van de oven tot het moment waarop de eerste pizza op tafel komt.</p></div><a class="text-btn" href="/inspiratie/">Alle artikels</a></div>
+ <div class="leesgrid"><article class="leestip"><a href="/inspiratie/prijs-pizzafoodtruck/"><div><img src="/assets/ft-7557.webp" alt="Pizza op de ovenvloer bij Amici Del Forno" loading="lazy" decoding="async"></div><h3>Wat kost een pizzafoodtruck voor jouw feest?</h3><p>Een bedrag per persoon of een vaste prijs voor de hele avond? Zo vergelijk je wat je uiteindelijk betaalt.</p></a></article><article class="leestip"><a href="/inspiratie/pizzafoodtruck-in-de-tuin/"><div><img src="/assets/ft-7385.webp" alt="Retrocaravan van Buon Appetito met rood geruite tafelkleden" loading="lazy" decoding="async"></div><h3>Past een pizzafoodtruck in je tuin?</h3><p>Een brede poort is een goed begin. Met deze foto’s en maten kan de pizzabakker ook de bocht, de standplaats en het vertrek beoordelen.</p></a></article><article class="leestip"><a href="/inspiratie/pizza-op-je-trouwfeest/"><div><img src="/assets/ft-8838.webp" alt="Pizza met tomaat, basilicum en verse kaas van Louis’ Pizza" loading="lazy" decoding="async"></div><h3>Wanneer serveer je pizza op je trouwfeest?</h3><p>Van de receptie tot de laatste dans. Kies het juiste moment voor pizza en geef de pizzabakker een planning waar hij mee kan werken.</p></a></article></div>
+</section>
+  <section class="faq" id="vragen">
+   <h2>Veelgestelde vragen</h2>
+   <div>
+    <details><summary>Wat kost een pizzafoodtruck huren?</summary><p>De prijs hangt af van je aantal gasten, de duur van de bediening en de verplaatsing. Vraag bij elke offerte naar het minimumbedrag, de btw en eventuele opstartkosten. Zo vergelijk je de totaalprijs voor jouw feest.</p></details>
+    <details><summary>Kan een pizzafoodtruck bij mij in de tuin staan?</summary><p>Meet de doorgang op het smalste punt en kijk of er een vlakke plek is. Stuur de afmetingen naar de uitbater. Die kan bevestigen of de wagen of de mobiele oven erdoor kan en welke aansluitingen nodig zijn.</p></details>
+    <details><summary>Kan ik pizza en pasta combineren?</summary><p>Ja. Met de filter <button class="text-btn" data-group="food" data-quick-filter="Pizza en pasta">Pizza en pasta</button> vind je foodtrucks die beide aanbieden. Vraag of de gerechten tegelijk geserveerd kunnen worden.</p></details>
+    <details><summary>Hoe weet ik of een foodtruck nog vrij is?</summary><p>Het overzicht toont het werkgebied van de foodtrucks. De uitbater bevestigt zelf of je datum en uren nog vrij zijn. Een offerte aanvragen is vrijblijvend.</p></details>
+    <details><summary>Hoe vraag ik een offerte bij één pizzabakker aan?</summary><p>Open de foodtruck en kies ‘Vraag offerte aan’. Via ‘Offerte aanvragen’ bovenaan kan je meerdere voorstellen opvragen. We sturen je aanvraag door naar de gekozen pizzabakker of naar passende uitbaters als je wil vergelijken.</p></details>
+   </div>
+  </section>
+ </div>
+<section class="pf-join wrap"><div><h2>Heb je een pizzafoodtruck?</h2>
+<p>Laat zien wat je bakt, in welke regio je rijdt en voor welke feesten mensen je kunnen boeken. Je ontvangt gerichte aanvragen rechtstreeks in je mailbox.</p><a class="btn" href="/aanmelden.html">Sluit je aan</a></div>
+<img loading="lazy" src="/assets/ft-9305.webp" alt="Gele foodtruck van Pizza Florentino"></section>
+</main>
+<footer class="pf-footer">
+ <div class="wrap pf-links">
+  <div><a class="wordmark" href="/" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a><p>Van een mobiele houtoven in de tuin tot een pizzatruck op je festival. Vind een pizzabakker die naar je feest komt.</p><a class="text-btn" href="/offerte.html">Vraag gratis offertes aan</a></div>
+  <nav aria-label="Aanbod"><h3>Pizzafoodtrucks</h3><a href="/pizzafoodtrucks/">Alle pizzatrucks</a><a href="/pizzafoodtrucks/?formule=houtoven">Houtovenpizza</a><a href="/#werkwijze">Hoe werkt het?</a><a href="/inspiratie/">Blog en inspiratie</a><a href="/#vragen">Veelgestelde vragen</a></nav>
+  <nav aria-label="Feesten"><h3>Jouw feest</h3><a href="/pizzafoodtrucks/?feest=bedrijfsfeest">Bedrijfsfeest</a><a href="/pizzafoodtrucks/?feest=trouwfeest">Trouwfeest</a><a href="/pizzafoodtrucks/?feest=verjaardag">Verjaardag</a><a href="/pizzafoodtrucks/?feest=privefeest">Privéfeest</a><a href="/pizzafoodtrucks/?feest=festival">Festival</a><a href="/pizzafoodtrucks/?feest=communie">Communiefeest</a></nav>
+  <nav aria-label="Platform"><h3>Voor uitbaters</h3><a href="/aanmelden.html">Sluit je aan</a><a href="/contact.html">Contacteer ons</a><a href="/contact.html?onderwerp=profiel">Je profiel aanpassen</a></nav>
+ </div>
+ <div class="wrap pf-bottom"><span>© Pizzafoodtrucks.be</span><a href="/privacy.html">Privacy</a><a href="/bronnen.txt">Beeldbronnen</a><a href="https://www.geonames.org/">Postcodes via GeoNames</a></div>
+</footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+</body></html>

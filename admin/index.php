@@ -1,0 +1,157 @@
+<?php
+declare(strict_types=1);
+define('PIZZA_SITE', true);
+define('PIZZA_ADMIN', true);
+require dirname(__DIR__).'/platform.php';
+
+header('Cache-Control: no-store, private, max-age=0');
+header('X-LiteSpeed-Cache-Control: no-cache');
+header('X-Frame-Options: DENY');
+header('X-Robots-Tag: noindex, nofollow');
+header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'");
+ini_set('session.use_strict_mode','1');
+ini_set('session.use_only_cookies','1');
+session_name('PZbeheer');
+session_set_cookie_params(['lifetime'=>0,'path'=>'/admin/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+session_start();
+function h($value): string {return htmlspecialchars((string)$value,ENT_QUOTES | ENT_SUBSTITUTE,'UTF-8');}
+function post(string $key): string {return is_string($_POST[$key]??null)?trim($_POST[$key]):'';}
+function redirectAdmin(string $message, string $query=''): void {
+    $_SESSION['flash']=$message;
+    header('Location: /admin/'.$query,true,303);
+    exit;
+}
+function loginPage(string $csrf, string $flash, bool $pending): void {
+    ?>
+<!doctype html>
+<html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beheer | Pizzafoodtrucks.be</title><link rel="icon" href="/assets/pizza.svg">
+<link rel="stylesheet" href="/stijl.css"><link rel="stylesheet" href="/pizza.css"><link rel="stylesheet" href="/admin/login.css"></head>
+<body><main><a href="/" class="wordmark"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
+<h1>Inloggen bij beheer</h1>
+<?php if ($flash!==''): ?><p role="status"><?=h($flash)?></p><?php endif ?>
+<?php if ($pending): ?>
+<form method="post" action="/admin/"><input type="hidden" name="csrf" value="<?=h($csrf)?>">
+<input type="hidden" name="action" value="verify">
+<label>Eenmalige code<input required type="text" name="code" inputmode="numeric" pattern="[0-9]{8}" autocomplete="one-time-code" maxlength="8" autofocus></label>
+<button class="btn primary">Inloggen</button></form>
+<a href="/admin/?nieuw=1" class="text-btn">Een nieuwe code aanvragen</a>
+<?php else: ?>
+<p>Vul het e-mailadres van de beheerder in. Je ontvangt een eenmalige code om je aan te melden.</p>
+<form method="post" action="/admin/"><input type="hidden" name="csrf" value="<?=h($csrf)?>">
+<input type="hidden" name="action" value="login">
+<label>E-mailadres<input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+<button class="btn primary">Stuur mijn inlogcode</button></form>
+<?php endif ?>
+</main></body></html>
+    <?php
+    exit;
+}
+try {
+    $dir=privateArea();
+    $admin=getenv('PIZZA_ADMIN_EMAIL') ?: CENTRAL;
+    if (!validAddress($admin)) throw new RuntimeException();
+    $now=time();
+    if (isset($_SESSION['auth']) && (($_SESSION['active']??0)<$now-1800 || $_SESSION['auth']<$now-28800 || ($_SESSION['user']??'')!==$admin)) {
+        $_SESSION=['flash'=>'Je sessie is verlopen. Log opnieuw in.'];
+        session_regenerate_id(true);
+    }
+    $csrf=$_SESSION['csrf']??=bin2hex(random_bytes(32));
+    $flash=$_SESSION['flash']??'';
+    unset($_SESSION['flash']);
+    $isPost=($_SERVER['REQUEST_METHOD']??'GET')==='POST';
+    $action=$isPost?post('action'):'';
+    if ($isPost && !hash_equals($csrf,post('csrf'))) {http_response_code(403);exit('Deze sessie is verlopen. Open het beheer opnieuw.');}
+    if ($action==='logout') {
+        $_SESSION=[];
+        session_destroy();
+        header('Location: /admin/',true,303);
+        exit;
+    }
+    if (!isset($_SESSION['auth'])) {
+        if ($action==='login') {
+            $matches=hash_equals(strtolower($admin),strtolower(post('email')));
+            $permitted=$matches && withLock($dir,static function()use($dir,$now){
+                $log=$dir.'/mail-login.json';
+                $list=array_filter(readData($log),static fn($ts)=>$ts>$now-3600);
+                if (count($list)>=6 || ($list && max($list)>$now-60)) return false;
+                $list[]=$now;
+                writeData($log,array_values($list));
+                return true;
+            });
+            $code=(string)random_int(10000000,99999999);
+            unset($_SESSION['pin']);
+            if ($permitted) {
+                $_SESSION['pin']=password_hash($code,PASSWORD_DEFAULT);
+                $_SESSION['expiry']=$now+600;
+                $_SESSION['tries']=0;
+                $_SESSION['pinFor']=$admin;
+                if (!mailOut($admin,'Je inlogcode voor Pizzafoodtrucks.be',"Je eenmalige code is ".$code.".\nDe code vervalt na tien minuten. Deel deze code met niemand.\nHeb je geen code gevraagd? Negeer dan deze mail.",CENTRAL)) {
+                    unset($_SESSION['pin']);
+                    redirectAdmin('De mailserver kon de code niet verzenden. Probeer het later opnieuw.');
+                }
+            }
+            redirectAdmin('Voor een gekend beheeradres is een code aangevraagd. De code is tien minuten geldig. Wacht minstens één minuut voor je een nieuwe code aanvraagt.','?code=1');
+        }
+        if ($action==='verify') {
+            if (!isset($_SESSION['pin']) || $now>$_SESSION['expiry'] || $_SESSION['tries']>=5 || $_SESSION['pinFor']!==$admin) {
+                unset($_SESSION['pin']);
+                redirectAdmin('Deze code is niet geldig of verlopen. Vraag een nieuwe code aan.');
+            }
+            $_SESSION['tries']++;
+            if (!preg_match('/^\d{8}$/D',post('code')) || !password_verify(post('code'),$_SESSION['pin'])) {
+                redirectAdmin('Controleer je code.','?code=1');
+            }
+            session_regenerate_id(true);
+            $_SESSION=['auth'=>$now,'active'=>$now,'user'=>$admin,'csrf'=>bin2hex(random_bytes(32))];
+            redirectAdmin('');
+        }
+        loginPage($csrf,$flash,isset($_GET['code']));
+    }
+    $_SESSION['active']=$now;
+    $trucks=truckNames();
+    $tid=post('truckId');
+    $ref=post('ref');
+    if ($action==='address' && isset($trucks[$tid])) {
+        $email=post('email');
+        if ($email!=='' && !validAddress($email)) redirectAdmin('Vul een geldig e-mailadres in.','?tab=trucks');
+        withLock($dir,static function() use($dir,$tid,$email){
+            $file=$dir.'/addresses.json';
+            $addresses=readData($file);
+            if ($email==='') unset($addresses[$tid]); else $addresses[$tid]=$email;
+            writeData($file,$addresses);
+        });
+        redirectAdmin('Ontvanger bijgewerkt voor '.$trucks[$tid].'. Eerdere aanvragen kan je apart versturen.','?tab=trucks');
+    }
+    if (in_array($action,['deliver','status'],true) && preg_match('/^PZ-[A-F0-9]{10}$/D',$ref) && is_file($dir.'/'.$ref.'.json')) {
+        $q='?ref='.$ref;
+        if ($action==='deliver') {
+            $sent=deliverLead($dir,$ref,$tid);
+            $messages=['sent'=>'De mail is aangenomen voor verzending.','waiting'=>'Vul het e-mailadres van de foodtruck in.','failed'=>'De mail is niet verzonden. Controleer het adres en probeer opnieuw.','sending'=>'Deze aanvraag wordt al verzonden.'];
+            redirectAdmin($messages[$sent],$q);
+        }
+        $status=post('status');
+        if (!in_array($status,['Nieuw','In behandeling','Afgehandeld'],true) || strlen(post('note'))>16000) redirectAdmin('Controleer de status of kort de notitie in.',$q);
+        withLock($dir,static function()use($dir,$ref,$status){
+            $file=$dir.'/'.$ref.'.json';
+            $record=readData($file);
+            $record['status']=$status;
+            $record['note']=post('note');
+            writeData($file,$record);
+        });
+        redirectAdmin('Je wijzigingen zijn bewaard.',$q);
+    }
+    if ($isPost) {http_response_code(400);exit('Ongeldige actie.');}
+    $leads=[];
+    foreach (glob($dir.'/PZ-*.json')?:[] as $file) {
+        $record=readData($file);
+        if (!empty($record['ref'])) $leads[]=$record;
+    }
+    usort($leads,static fn($a,$b)=>$b['created']<=>$a['created']);
+    $addresses=readData($dir.'/addresses.json');
+    require __DIR__.'/view.php';
+} catch (Throwable $exception) {
+    http_response_code(503);
+    echo 'Het beheer is tijdelijk niet beschikbaar. Probeer het later opnieuw.';
+}
