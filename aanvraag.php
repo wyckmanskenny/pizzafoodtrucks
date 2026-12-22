@@ -3,6 +3,7 @@ declare(strict_types=1);
 // Ontvang alle aanvragen op één privé ingesteld adres buiten public_html.
 define('PIZZA_SITE',true);
 require __DIR__.'/platform.php';
+require __DIR__.'/profielen.php';
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -75,6 +76,14 @@ function cleanFields(array $data): array {
 function submitForm(array $data,string $dir, ?callable $mail=null): void {
     $f=cleanFields($data);
     if ($f['type']==='specific' && !isset(truckNames()[$f['truckId']])) failRequest(422,'Kies een foodtruck uit het overzicht.');
+    if ($f['type']==='specific' && strlen($f['truckId'])===8) {
+        $profile=profileAt($dir,$f['truckId']);
+        if (!activeProfile($profile)) failRequest(422,'Deze foodtruck is niet meer beschikbaar.');
+        if (unavailableDay($profile,$f['date'])) failRequest(422,'Deze foodtruck is niet beschikbaar op die dag. Kies een andere datum.');
+        if ((int)$f['guests']<(int)$profile['minGuests'] || ($profile['maxGuests']!=='' && (int)$f['guests']>(int)$profile['maxGuests'])) {
+            failRequest(422,'Dit aantal gasten valt buiten het aanbod van deze foodtruck.');
+        }
+    }
     $to=$f['type']==='specific'?$f['truckId']:'central';
     $ref=withLock($dir,static function()use($f,$dir,$to) {
         $now=time();

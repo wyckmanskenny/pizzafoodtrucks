@@ -3,6 +3,7 @@ declare(strict_types=1);
 define('PIZZA_SITE', true);
 define('PIZZA_ADMIN', true);
 require dirname(__DIR__).'/platform.php';
+require dirname(__DIR__).'/profielen.php';
 
 header('Cache-Control: no-store, private, max-age=0');
 header('X-LiteSpeed-Cache-Control: no-cache');
@@ -50,6 +51,10 @@ function loginPage(string $csrf, string $flash, bool $pending): void {
 }
 try {
     $dir=privateArea();
+    if (!function_exists('mail') || !function_exists('imagewebp')) {
+        header('X-Platform-Setup: '.(!function_exists('mail')?'mail ':'').(!function_exists('imagewebp')?'images':''));
+    }
+    header('X-Platform-Data: '.substr(hash('sha256','pz-store-'.filemtime($dir.'/.store')),0,12));
     $admin=(function_exists('getenv')?getenv('PIZZA_ADMIN_EMAIL'):false) ?: CENTRAL;
     if (!validAddress($admin)) throw new RuntimeException();
     $now=time();
@@ -110,10 +115,32 @@ try {
         loginPage($csrf,$flash,isset($_GET['code']));
     }
     $_SESSION['active']=$now;
+    $profiles=profilesAt($dir);
     $trucks=truckNames();
     $tid=post('truckId');
+    if ($action==='moderate') {
+        if (!isset($profiles[$tid])) redirectAdmin('Dit profiel is niet gevonden.','?tab=profielen');
+        $q='?tab=profielen&id='.$tid;
+        $mode=post('mode');
+        $answer=withLock($dir,static function()use($dir,$tid,$mode){
+            $p=profileAt($dir,$tid);
+            if (!$p || !hash_equals(hash('sha256',json_encode($p)),post('version'))) return 'Het profiel werd intussen gewijzigd. Kijk de laatste versie na.';
+            if ($mode==='approve' && $p['status']==='pending' && $p['receiver']===$p['verifiedReceiver'] && validAddress($p['receiver']) && $p['image'] && $p['name']) {
+                $p['approved']=true; $p['status']='live'; $msg='Het profiel staat online.';
+            } elseif ($mode==='pause' && $p['status']==='live') {
+                $p['approved']=false; $p['status']='paused'; $msg='Het profiel is verborgen. Nieuwe publicatie vereist goedkeuring.';
+            } elseif ($mode==='reject') {
+                $p['approved']=false; $p['status']='draft'; $msg='Het profiel staat opnieuw in concept.';
+            } else return 'Controleer de status en het bevestigde offerteadres.';
+            writeData($dir.'/profiles/'.$tid.'.json',$p);
+            return $msg;
+        });
+        redirectAdmin($answer,$q);
+    }
+    if (!$isPost && ($_GET['tab']??'')==='profielen') {require __DIR__.'/profielen.php'; exit;}
+
     $ref=post('ref');
-    if ($action==='address' && isset($trucks[$tid])) {
+    if ($action==='address' && isset($trucks[$tid]) && !isset($profiles[$tid])) {
         $email=post('email');
         if ($email!=='' && !validAddress($email)) redirectAdmin('Vul een geldig e-mailadres in.','?tab=trucks');
         withLock($dir,static function() use($dir,$tid,$email){
@@ -149,7 +176,8 @@ try {
         if (!empty($record['ref'])) $leads[]=$record;
     }
     usort($leads,static fn($a,$b)=>$b['created']<=>$a['created']);
-    $addresses=readData($dir.'/addresses.json');
+    $addresses=liveAddresses($dir);
+    foreach($profiles as $id=>$p) if(!empty($p['approved']) || !empty($p['name'])) $trucks[$id]=$p['name'];
     require __DIR__.'/view.php';
 } catch (Throwable $exception) {
     http_response_code(503);

@@ -5,7 +5,7 @@
   const list = $('#truck-list'), found = $('#found'), more = $('#see-all');
   const title = $('#trucks-title');
   const esc = escapeHTML;
-  const local = path => '/'+esc(path);
+  const local = path => '/'+esc(String(path).replace(/^\/+/,''));
   const catalogue = document.body.classList.contains('catalogue');
   let all = catalogue || location.hash === '#trucks';
   let saved = new Set();

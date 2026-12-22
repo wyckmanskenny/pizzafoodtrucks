@@ -1,0 +1,30 @@
+.profielbeheer .cijfers [aria-current]{outline:2px solid var(--deep);outline-offset:1px}
+.profielrij{display:grid;grid-template-columns:1fr 1.2fr 1fr auto;align-items:center;gap:18px;border-top:1px solid var(--line);padding-block:20px;letter-spacing:-.01em}
+.profielrij:hover{color:var(--deep);background:var(--soft)}
+.profielrij:last-child{padding-bottom:0}
+.profielrij small{margin:0 0 3px}
+.profielkop{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.profielkop .status{font-size:.92rem;font-weight:720;padding:6px 12px;border-radius:20px}
+.profielkop .draft{background:#e8e1da}
+.profielbeheer .detail .bericht:first-of-type{margin-top:0}
+.profielbeheer .detail dd{white-space:pre-line}
+.fotolijst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fotolijst a:first-child{grid-column:1/-1}
+.fotolijst img{background:var(--soft);border-radius:12px;aspect-ratio:1.55;width:100%;object-fit:contain}
+.fotolijst a:hover small{color:var(--deep)}
+.beslissen details{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.beslissen summary{cursor:pointer;line-height:1.7}
+.beslissen p{margin-block:14px}
+.beslissen form{margin-top:18px}
+@media(max-width:850px){
+ .profielrij{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .profielrij{grid-template-columns:1fr;gap:12px}
+ .profielbeheer .beheerbalk nav{display:flex;flex-wrap:wrap;gap:3px}
+ .profielbeheer .beheerbalk nav a{padding:9px 10px}
+ .profielbeheer .cijfers a{padding:12px}
+}
+@media(max-width:360px){
+ .profielbeheer .beheerbalk nav a{padding-inline:6px}
+}

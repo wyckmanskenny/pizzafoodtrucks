@@ -42,6 +42,10 @@
   let stage = 0, snapshot = null, sending = false;
   const sendError = $('#send-error');
   date.min = today;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(request.get('datum')||'') && request.get('datum')>=today) date.value=request.get('datum');
+  const available = () => !(truck.closedDates||[]).includes(date.value) && !(truck.closedDays||[]).includes(String(new Date(date.value+'T12:00:00Z').getUTCDay()||7));
+  const sizeOK = () => (!truck.minGuests || +val('guests')>=+truck.minGuests) && (!truck.maxGuests || +val('guests')<=+truck.maxGuests);
+  const groupRange=[truck.minGuests?'minstens '+truck.minGuests:'',truck.maxGuests?'maximaal '+truck.maxGuests:''].filter(Boolean).join(' en ');
   const crossesMidnight = () => val('from') && val('to') && val('from') > val('to');
 
   function updateTime() {
@@ -162,7 +166,9 @@
   const tests = [
     [
       ['q-date', () => /^\d{4}-\d{2}-\d{2}$/.test(date.value) && date.value >= dateString(new Date()), 'Kies vandaag of een latere datum.'],
+      ['q-date', available, 'Deze foodtruck is dan niet beschikbaar. Kies een andere datum.'],
       ['guests', () => /^\d+$/.test(val('guests')) && Number.isSafeInteger(+val('guests')) && +val('guests') > 0, 'Vul een aantal van minstens één gast in.'],
+      ['guests', sizeOK, 'Deze foodtruck voorziet '+groupRange+' gasten.'],
       ['from', () => /^\d{2}:\d{2}$/.test(val('from')), 'Vul het startuur in.'],
       ['to', () => /^\d{2}:\d{2}$/.test(val('to')), 'Vul het einduur in.'],
       ['to', () => val('to') !== val('from'), 'Kies een ander einduur dan het startuur.'],

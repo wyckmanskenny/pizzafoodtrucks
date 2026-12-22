@@ -57,3 +57,10 @@
 .cta-short{display:none}
 @media(max-width:455px){.pf-head .cta-short{display:inline}.pf-head .cta-full{display:none}.pf-head .bar .head-actions .btn{min-width:80px}}
 @media(max-width:740px){.hero .lead{max-width:29em;font-size:1rem}}
+
+.pf-register h3{margin:1.55em 0 .45em;font-size:1.12rem}
+.pf-register p{margin:0;font-size:1rem}
+.pf-register .btn{margin-top:26px}
+.pf-register .pf-signin{text-align:center;margin-top:1.15em}
+.pf-register .pf-claim{border-top:1px solid var(--line);margin-top:1.45em;padding-top:1.15em;font-size:.94rem}
+.truck h3,.truck-profile h2{overflow-wrap:anywhere}

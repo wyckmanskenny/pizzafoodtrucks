@@ -66,7 +66,7 @@ $isList = !$addressesTab && $want === '';
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header><div class="wrap beheerbalk">
 <a class="wordmark" href="/" aria-label="Pizzafoodtrucks.be"><img class="pizzalogo" src="/assets/pizza.svg" width="44" height="44" alt=""><span>Pizza<span class="brand-accent">foodtrucks</span></span></a>
-<nav aria-label="Beheer"><a href="/admin/" <?= !$addressesTab ? 'aria-current="page"' : '' ?>>Aanvragen</a><a href="/admin/?tab=trucks" <?= $addressesTab ? 'aria-current="page"' : '' ?>>Foodtrucks</a></nav>
+<nav aria-label="Beheer"><a href="/admin/" <?= !$addressesTab ? 'aria-current="page"' : '' ?>>Aanvragen</a><a href="/admin/?tab=trucks" <?= $addressesTab ? 'aria-current="page"' : '' ?>>Foodtrucks</a><a href="/admin/?tab=profielen">Profielen</a></nav>
 <form method="post" action="/admin/"><?php $formFields('logout'); ?><button class="text-btn">Uitloggen</button></form>
 </div></header>
 <main id="inhoud" class="wrap">
@@ -98,6 +98,7 @@ $isList = !$addressesTab && $want === '';
 <?php foreach ($matches as $record):
 $f=$record['fields']; $state=$record['status'] ?? 'Nieuw';
 $place=trim(($f['postcode'] ?? '').' '.($f['city'] ?? ''));
+$waiting=false; foreach ($record['deliveries']??[] as $delivery) if (($delivery['state']??'')==='waiting') $waiting=true;
 $failed=false;
 foreach ($record['deliveries'] ?? [] as $delivery) if (($delivery['state'] ?? '')==='failed') $failed=true;
 ?>
@@ -106,7 +107,7 @@ foreach ($record['deliveries'] ?? [] as $delivery) if (($delivery['state'] ?? ''
 <span><?= h($targetName($f)) ?><small><?= h($place) ?></small></span>
 <span><small>Ontvangen</small><?= h($when($record['created'])) ?></span>
 <span><?php if (in_array($f['type'] ?? '',['specific','general'],true)): ?><small>Feestdatum</small><?= h($formatDate($f['date'] ?? '')) ?><?php endif ?></span>
-<span><span class="status <?= h($states[$state] ?? '') ?>"><?= h($state) ?></span><?php if ($failed): ?><small class="failed">Verzenden mislukt</small><?php endif ?></span>
+<span><span class="status <?= h($states[$state] ?? '') ?>"><?= h($state) ?></span><?php if ($failed): ?><small class="failed">Verzenden mislukt</small><?php elseif ($waiting): ?><small class="failed">Wacht op ontvanger</small><?php endif ?></span>
 <span class="text-btn">Bekijk</span></a>
 <?php endforeach ?>
 </div>
@@ -121,8 +122,9 @@ foreach ($record['deliveries'] ?? [] as $delivery) if (($delivery['state'] ?? ''
 <?php $formFields('address'); ?>
 <input type="hidden" name="truckId" value="<?= h((string)$tid) ?>">
 <div><h2><?= h($title) ?></h2><a class="text-btn" href="/admin/?truck=<?= h(rawurlencode((string)$tid)) ?>">Specifieke aanvragen (<?= h((string)$byTruck[$tid]) ?>)</a><small>Voor verzending aangenomen, inclusief algemene aanvragen (<?= h((string)$nSent[$tid]) ?>)</small></div>
+<?php if(isset($profiles[$tid])): ?><div><strong>Ingesteld door uitbater</strong><small><?=h($addresses[$tid]??'Niet actief')?></small></div><a class="text-btn" href="/admin/?tab=profielen&amp;id=<?=h($tid)?>">Beheer profiel</a><?php else: ?>
 <label>Ontvanger voor <?= h($title) ?><input type="email" name="email" autocomplete="off" placeholder="Nog geen ontvanger" maxlength="254" value="<?= h($addresses[$tid] ?? '') ?>"></label>
-<button class="btn primary" aria-label="Bewaar adres voor <?= h($title) ?>">Bewaar</button>
+<button class="btn primary" aria-label="Bewaar adres voor <?= h($title) ?>">Bewaar</button><?php endif ?>
 </form>
 <?php endforeach ?>
 </section>

@@ -73,6 +73,9 @@ function truckNames(): array {
         $items=json_decode(rtrim(substr($raw,strlen('const trucks = ')),";\n\r "),true,512,JSON_THROW_ON_ERROR);
         $map=array_column($items,'shortName','id');
     }
+    if (function_exists('profilesAt')) {
+        foreach(profilesAt(privateArea()) as $p) if(activeProfile($p)) $map[$p['id']]=$p['name'];
+    }
     return $map;
 }
 function validAddress(string $address): bool {
@@ -100,7 +103,7 @@ function deliverLead(string $dir,string $ref,string $target,?callable $mail=null
     $job=withLock($dir,static function()use($file,$dir,$target){
         $lead=readData($file);
         if (!$lead) throw new InvalidArgumentException();
-        $dest=recipient($lead['fields'],$target,readData($dir.'/addresses.json'));
+        $dest=recipient($lead['fields'],$target,function_exists('liveAddresses')?liveAddresses($dir):readData($dir.'/addresses.json'));
         $current=$lead['deliveries'][$target]??[];
         if (in_array($current['state']??'',['sent','sending'],true)) return $current['state'];
         $state=$dest===''?'waiting':'sending';
