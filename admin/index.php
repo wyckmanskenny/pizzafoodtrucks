@@ -50,7 +50,7 @@ function loginPage(string $csrf, string $flash, bool $pending): void {
 }
 try {
     $dir=privateArea();
-    $admin=getenv('PIZZA_ADMIN_EMAIL') ?: CENTRAL;
+    $admin=(function_exists('getenv')?getenv('PIZZA_ADMIN_EMAIL'):false) ?: CENTRAL;
     if (!validAddress($admin)) throw new RuntimeException();
     $now=time();
     if (isset($_SESSION['auth']) && (($_SESSION['active']??0)<$now-1800 || $_SESSION['auth']<$now-28800 || ($_SESSION['user']??'')!==$admin)) {
@@ -153,5 +153,7 @@ try {
     require __DIR__.'/view.php';
 } catch (Throwable $exception) {
     http_response_code(503);
-    echo 'Het beheer is tijdelijk niet beschikbaar. Probeer het later opnieuw.';
+    $ref = (basename($exception->getFile())==='platform.php'?'P':'A').$exception->getLine();
+    error_log('Pizzafoodtrucks beheer '.$ref.' '.get_class($exception));
+    echo 'Het beheer is tijdelijk niet beschikbaar. Probeer het later opnieuw. Referentie '.h($ref).'.';
 }

@@ -12,7 +12,7 @@ function privateArea(): string {
     $root=realpath(($_SERVER['DOCUMENT_ROOT']??'') ?: __DIR__) ?: __DIR__;
     $fallback=__DIR__.'/.pz-data';
     $candidates=[dirname(__DIR__).'/.pizzafoodtrucks',dirname($root).'/pizza-beheer'];
-    $home=getenv('HOME');
+    $home=function_exists('getenv')?getenv('HOME'):null;
     if ($home && str_starts_with($home,'/home/')) $candidates[]=rtrim($home,'/').'/.pizzafoodtrucks';
     // Gebruik een bestaande datamap altijd opnieuw, ook na een release.
     foreach (array_unique(array_merge($candidates,[$fallback])) as $dir) {
