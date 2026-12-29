@@ -8,6 +8,7 @@
   const esc = escapeHTML;
   const local = path => '/'+esc(String(path).replace(/^\/+/,''));
   const catalogue = document.body.classList.contains('catalogue');
+  const province = document.body.dataset.region || '';
   let all = catalogue || location.hash === '#trucks';
   let saved = new Set();
   try {
@@ -62,7 +63,8 @@
     const expanded = active || all;
     if (!list) return;
     title.textContent = active ? (results.length===1 ? '1 pizzafoodtruck gevonden' : results.length+' pizzafoodtrucks gevonden') :
-      (all ? results.length+' pizzafoodtrucks' : 'Pizzafoodtrucks in de kijker');
+      (all ? results.length+(results.length===1?' pizzafoodtruck':' pizzafoodtrucks') : 'Pizzafoodtrucks in de kijker');
+    if (province) title.textContent += ' in '+province;
     found.hidden = !expanded;
     $('#result-info').textContent = active ? 'De uitbater bevestigt of je datum nog vrij is.' : '';
     $('#result-info').hidden = !active;
@@ -106,3 +108,4 @@
   displayLinkedProfile();
   updateFavs();
 })();
+

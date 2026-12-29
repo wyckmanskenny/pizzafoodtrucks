@@ -4,6 +4,8 @@
   if (!form) return;
   const chips = $('#filter-row');
   const catalogue = form.hasAttribute('data-catalogue');
+  const province = form.dataset.region || '';
+  const scopedTrucks = province ? trucks.filter(t => t.regions.includes(province)) : trucks;
   const nameInput = $('#truck-name',form), sort = $('#sort-trucks');
   const formulaButtons = $$('[data-formula]');
   let formula = '';
@@ -21,23 +23,23 @@
     ['Publiek feest','Festival of publiek feest']
   ]);
   const title = value => names.get(value) || value;
-  const tags = ['Vegetarisch','Vegan','Glutenvrij','Halal','Tapas'].filter(tag => trucks.some(t => t.tags.includes(tag)));
-  const regions = unique(trucks.flatMap(t => t.regions));
+  const tags = ['Vegetarisch','Vegan','Glutenvrij','Halal','Tapas'].filter(tag => scopedTrucks.some(t => t.tags.includes(tag)));
+  const regions = province ? [province] : unique(scopedTrucks.flatMap(t => t.regions));
   const fields = {
     loc: {
-      title:catalogue?'Regio':'Alle regio’s', plural:'regio’s', hint:'Provincie, gemeente of postcode',
+      title:province || (catalogue?'Regio':'Alle regio’s'), plural:'regio’s', hint:'Provincie, gemeente of postcode',
       groups:['België','Nederland'].map(name => [name, regions.filter(v => country.get(v) === name)]),
       accepts:(t,v) => t.regions.includes(v)
     },
     food: {
       title:catalogue ? 'Voorkeuren' : 'Alle formules', plural:catalogue ? 'voorkeuren' : 'formules',
       hint:catalogue ? 'Zoek een voorkeur' : 'Zoek een formule of voorkeur',
-      groups:catalogue ? [['',tags]] : [['Formules',unique(trucks.map(t => t.concept))],['Voorkeuren',tags]],
+      groups:catalogue ? [['',tags]] : [['Formules',unique(scopedTrucks.map(t => t.concept))],['Voorkeuren',tags]],
       accepts:(t,v) => t.concept === v || t.tags.includes(v)
     },
     event: {
       title:'Elk feest', plural:'gelegenheden', hint:'Zoek een gelegenheid',
-      groups:[['',unique(trucks.flatMap(t => t.events).concat(catalogue ? ['Verjaardag'] : []))]],
+      groups:[['',unique(scopedTrucks.flatMap(t => t.events).concat(catalogue ? ['Verjaardag'] : []))]],
       accepts:(t,v) => t.events.includes(v === 'Verjaardag' ? 'Privé Feest' : v)
     }
   };
@@ -194,7 +196,7 @@
     chips.innerHTML = (name ? chip('name',name) : '') + (formula ? chip('formula',formula) : '') +
       active.map(key => [...fields[key].chosen].map(value => chip(key,value)).join('')).join('') +
       (hasFilters ? '<button type="button" class="text-btn" data-clear-filters>Wis alle filters</button>' : '');
-    const result = trucks.filter(t => (!formula || t.concept === formula) &&
+    const result = scopedTrucks.filter(t => (!formula || t.concept === formula) &&
       (!query || slug(t.name).includes(query) || slug(t.shortName).includes(query)) &&
       active.every(key => {
         const field = fields[key], match = value => field.accepts(t,value);
@@ -265,3 +267,4 @@
   window.pizzaFilters = {reset, apply};
   apply();
 })();
+

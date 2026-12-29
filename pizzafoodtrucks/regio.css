@@ -1,0 +1,14 @@
+.regional-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:var(--muted);margin:0 0 18px}
+.regional-breadcrumb a:hover,.regional-copy a:hover,.regional-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.regional-lead{max-width:76ch;color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.55;margin:-6px 0 22px}
+.regional-region-note{font-size:.92rem;color:var(--muted);margin:14px 0 0}
+.regional-region-note a,.regional-copy a,.regional-links a{color:var(--deep);font-weight:650}
+.regional-copy{max-width:850px;margin:48px auto 0;line-height:1.65}
+.regional-copy h2{font-size:clamp(1.5rem,2.4vw,2.15rem);line-height:1.2;margin:32px 0 12px}
+.regional-copy h3{font-size:1.13rem;margin:21px 0 7px;line-height:1.35}
+.regional-copy p{margin:0 0 13px;color:var(--muted)}
+.regional-links{margin:40px 0 54px;border-top:1px solid var(--line);padding-top:25px}
+.regional-links h2{font-size:clamp(1.4rem,2vw,1.8rem);margin-bottom:15px}
+.regional-links nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+.regional-links a[aria-current=page]{color:var(--ink)}
+@media(max-width:740px){.regional-copy{margin-top:32px}.regional-lead{margin-top:0}.regional-links nav{gap:12px 20px}.regional-breadcrumb{margin-bottom:12px}}
